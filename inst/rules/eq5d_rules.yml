@@ -1,0 +1,520 @@
+# ==================================================
+# EQ-5D-5L Validation Rules
+# Total: 30 (Syntactic:6, Range:8, Logical:12, Temporal:4)
+# ==================================================
+
+# ---------- Syntactic (6) ----------
+EQ5D_SYN_001:
+  rule_id: "EQ5D_SYN_001"
+  rule_name: "mobility_present"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "syntactic"
+  severity: "critical"
+  description: "Mobility column must exist"
+  data_elements:
+    - name: "mobility"
+  validation_logic: "'mobility' %in% names(data)"
+  message: "Required column 'mobility' is missing."
+  reference: "EuroQol Group, 2015"
+  enabled: true
+  threshold: null
+
+EQ5D_SYN_002:
+  rule_id: "EQ5D_SYN_002"
+  rule_name: "self_care_present"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "syntactic"
+  severity: "critical"
+  description: "Self‑care column must exist"
+  data_elements:
+    - name: "self_care"
+  validation_logic: "'self_care' %in% names(data)"
+  message: "Required column 'self_care' is missing."
+  reference: "EuroQol Group, 2015"
+  enabled: true
+  threshold: null
+
+EQ5D_SYN_003:
+  rule_id: "EQ5D_SYN_003"
+  rule_name: "usual_activities_present"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "syntactic"
+  severity: "critical"
+  description: "Usual activities column must exist"
+  data_elements:
+    - name: "usual_activities"
+  validation_logic: "'usual_activities' %in% names(data)"
+  message: "Required column 'usual_activities' is missing."
+  reference: "EuroQol Group, 2015"
+  enabled: true
+  threshold: null
+
+EQ5D_SYN_004:
+  rule_id: "EQ5D_SYN_004"
+  rule_name: "pain_present"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "syntactic"
+  severity: "critical"
+  description: "Pain column must exist"
+  data_elements:
+    - name: "pain"
+  validation_logic: "'pain' %in% names(data)"
+  message: "Required column 'pain' is missing."
+  reference: "EuroQol Group, 2015"
+  enabled: true
+  threshold: null
+
+EQ5D_SYN_005:
+  rule_id: "EQ5D_SYN_005"
+  rule_name: "anxiety_present"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "syntactic"
+  severity: "critical"
+  description: "Anxiety column must exist"
+  data_elements:
+    - name: "anxiety"
+  validation_logic: "'anxiety' %in% names(data)"
+  message: "Required column 'anxiety' is missing."
+  reference: "EuroQol Group, 2015"
+  enabled: true
+  threshold: null
+
+EQ5D_SYN_006:
+  rule_id: "EQ5D_SYN_006"
+  rule_name: "vas_present"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "syntactic"
+  severity: "critical"
+  description: "VAS column must exist"
+  data_elements:
+    - name: "vas"
+  validation_logic: "'vas' %in% names(data)"
+  message: "Required column 'vas' is missing."
+  reference: "EuroQol Group, 2015"
+  enabled: true
+  threshold: null
+
+# ---------- Range (8) ----------
+EQ5D_RAN_001:
+  rule_id: "EQ5D_RAN_001"
+  rule_name: "mobility_range"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "range"
+  severity: "critical"
+  description: "Mobility must be 1-5"
+  data_elements:
+    - name: "mobility"
+  validation_logic: "data$mobility %in% 1:5"
+  message: "Mobility must be between 1 and 5."
+  reference: "EuroQol Group, 2015"
+  enabled: true
+  threshold: null
+
+EQ5D_RAN_002:
+  rule_id: "EQ5D_RAN_002"
+  rule_name: "self_care_range"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "range"
+  severity: "critical"
+  description: "Self‑care must be 1-5"
+  data_elements:
+    - name: "self_care"
+  validation_logic: "data$self_care %in% 1:5"
+  message: "Self‑care must be between 1 and 5."
+  reference: "EuroQol Group, 2015"
+  enabled: true
+  threshold: null
+
+EQ5D_RAN_003:
+  rule_id: "EQ5D_RAN_003"
+  rule_name: "usual_activities_range"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "range"
+  severity: "critical"
+  description: "Usual activities must be 1-5"
+  data_elements:
+    - name: "usual_activities"
+  validation_logic: "data$usual_activities %in% 1:5"
+  message: "Usual activities must be between 1 and 5."
+  reference: "EuroQol Group, 2015"
+  enabled: true
+  threshold: null
+
+EQ5D_RAN_004:
+  rule_id: "EQ5D_RAN_004"
+  rule_name: "pain_range"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "range"
+  severity: "critical"
+  description: "Pain must be 1-5"
+  data_elements:
+    - name: "pain"
+  validation_logic: "data$pain %in% 1:5"
+  message: "Pain must be between 1 and 5."
+  reference: "EuroQol Group, 2015"
+  enabled: true
+  threshold: null
+
+EQ5D_RAN_005:
+  rule_id: "EQ5D_RAN_005"
+  rule_name: "anxiety_range"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "range"
+  severity: "critical"
+  description: "Anxiety must be 1-5"
+  data_elements:
+    - name: "anxiety"
+  validation_logic: "data$anxiety %in% 1:5"
+  message: "Anxiety must be between 1 and 5."
+  reference: "EuroQol Group, 2015"
+  enabled: true
+  threshold: null
+
+EQ5D_RAN_006:
+  rule_id: "EQ5D_RAN_006"
+  rule_name: "vas_range"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "range"
+  severity: "critical"
+  description: "VAS must be 0-100"
+  data_elements:
+    - name: "vas"
+  validation_logic: "data$vas >= 0 & data$vas <= 100"
+  message: "VAS must be between 0 and 100."
+  reference: "EuroQol Group, 2015"
+  enabled: true
+  threshold: null
+
+EQ5D_RAN_007:
+  rule_id: "EQ5D_RAN_007"
+  rule_name: "vas_integer"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "range"
+  severity: "warning"
+  description: "VAS should be integer"
+  data_elements:
+    - name: "vas"
+  validation_logic: "data$vas == round(data$vas)"
+  message: "VAS should be recorded as an integer."
+  reference: "EuroQol Group, 2015"
+  enabled: true
+  threshold: null
+
+EQ5D_RAN_008:
+  rule_id: "EQ5D_RAN_008"
+  rule_name: "dimensions_numeric"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "range"
+  severity: "warning"
+  description: "All dimension columns should be numeric"
+  data_elements:
+    - name: "mobility"
+    - name: "self_care"
+    - name: "usual_activities"
+    - name: "pain"
+    - name: "anxiety"
+  validation_logic: "all(sapply(data[,c('mobility','self_care','usual_activities','pain','anxiety')], is.numeric))"
+  message: "One or more dimension columns are not numeric."
+  reference: "EuroQol Group, 2015"
+  enabled: true
+  threshold: null
+
+# ---------- Logical (12) ----------
+EQ5D_LOG_001:
+  rule_id: "EQ5D_LOG_001"
+  rule_name: "mobility_self_care_consistency"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "logical"
+  severity: "critical"
+  description: "If mobility=5 (unable), self‑care cannot be 1 (no problems)"
+  data_elements:
+    - name: "mobility"
+    - name: "self_care"
+  validation_logic: "!(data$mobility == 5 & data$self_care == 1)"
+  message: "Patient unable to walk but reports no self‑care problems – inconsistent."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+EQ5D_LOG_002:
+  rule_id: "EQ5D_LOG_002"
+  rule_name: "mobility_usual_activities_consistency"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "logical"
+  severity: "critical"
+  description: "If mobility=5, usual activities cannot be 1"
+  data_elements:
+    - name: "mobility"
+    - name: "usual_activities"
+  validation_logic: "!(data$mobility == 5 & data$usual_activities == 1)"
+  message: "Unable to walk but no problems with usual activities – inconsistent."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+EQ5D_LOG_003:
+  rule_id: "EQ5D_LOG_003"
+  rule_name: "self_care_usual_activities_consistency"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "logical"
+  severity: "critical"
+  description: "If self‑care=5, usual activities cannot be 1"
+  data_elements:
+    - name: "self_care"
+    - name: "usual_activities"
+  validation_logic: "!(data$self_care == 5 & data$usual_activities == 1)"
+  message: "Unable to wash/dress but no problems with usual activities – inconsistent."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+EQ5D_LOG_004:
+  rule_id: "EQ5D_LOG_004"
+  rule_name: "pain_anxiety_consistency"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "logical"
+  severity: "warning"
+  description: "If pain=5 (extreme), anxiety should not be 1 (none)"
+  data_elements:
+    - name: "pain"
+    - name: "anxiety"
+  validation_logic: "!(data$pain == 5 & data$anxiety == 1)"
+  message: "Extreme pain but no anxiety – clinically unusual."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+EQ5D_LOG_005:
+  rule_id: "EQ5D_LOG_005"
+  rule_name: "mobility_pain_consistency"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "logical"
+  severity: "warning"
+  description: "If mobility=1 (no problems), pain should not be 5 (extreme)"
+  data_elements:
+    - name: "mobility"
+    - name: "pain"
+  validation_logic: "!(data$mobility == 1 & data$pain == 5)"
+  message: "No mobility problems but extreme pain – inconsistent."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+EQ5D_LOG_006:
+  rule_id: "EQ5D_LOG_006"
+  rule_name: "vas_vs_dimensions"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "logical"
+  severity: "warning"
+  description: "VAS should not be 100 if any dimension > 2"
+  data_elements:
+    - name: "vas"
+    - name: "mobility"
+    - name: "self_care"
+    - name: "usual_activities"
+    - name: "pain"
+    - name: "anxiety"
+  validation_logic: "!(data$vas == 100 & (data$mobility > 2 | data$self_care > 2 | data$usual_activities > 2 | data$pain > 2 | data$anxiety > 2))"
+  message: "VAS=100 (best health) but at least one dimension >2 (moderate problems) – inconsistent."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+EQ5D_LOG_007:
+  rule_id: "EQ5D_LOG_007"
+  rule_name: "all_dimensions_1_vas_100"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "logical"
+  severity: "warning"
+  description: "If all dimensions = 1, VAS should be > 80"
+  data_elements:
+    - name: "mobility"
+    - name: "self_care"
+    - name: "usual_activities"
+    - name: "pain"
+    - name: "anxiety"
+    - name: "vas"
+  validation_logic: "!(data$mobility == 1 & data$self_care == 1 & data$usual_activities == 1 & data$pain == 1 & data$anxiety == 1 & data$vas <= 80)"
+  message: "All dimensions = 1 (no problems) but VAS ≤80 – implausibly low."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: 80
+
+EQ5D_LOG_008:
+  rule_id: "EQ5D_LOG_008"
+  rule_name: "mobility_self_care_ordinal"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "logical"
+  severity: "warning"
+  description: "Mobility should not be better than self‑care if both are limited"
+  data_elements:
+    - name: "mobility"
+    - name: "self_care"
+  validation_logic: "!(data$mobility < data$self_care & data$self_care > 2 & data$mobility < 3)"
+  message: "Mobility better than self‑care while self‑care is at least moderate – unusual."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+EQ5D_LOG_009:
+  rule_id: "EQ5D_LOG_009"
+  rule_name: "pain_usual_activities_ordinal"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "logical"
+  severity: "warning"
+  description: "Pain should not be extreme if usual activities are mild"
+  data_elements:
+    - name: "pain"
+    - name: "usual_activities"
+  validation_logic: "!(data$pain == 5 & data$usual_activities <= 2)"
+  message: "Extreme pain but usual activities are at most slight problems – inconsistent."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+EQ5D_LOG_010:
+  rule_id: "EQ5D_LOG_010"
+  rule_name: "anxiety_self_care_ordinal"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "logical"
+  severity: "warning"
+  description: "If anxiety is extreme, self‑care should not be 1"
+  data_elements:
+    - name: "anxiety"
+    - name: "self_care"
+  validation_logic: "!(data$anxiety == 5 & data$self_care == 1)"
+  message: "Extreme anxiety but no self‑care problems – unusual."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+EQ5D_LOG_011:
+  rule_id: "EQ5D_LOG_011"
+  rule_name: "all_dimensions_5_vas_0"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "logical"
+  severity: "critical"
+  description: "If all dimensions = 5, VAS should be ≤20"
+  data_elements:
+    - name: "mobility"
+    - name: "self_care"
+    - name: "usual_activities"
+    - name: "pain"
+    - name: "anxiety"
+    - name: "vas"
+  validation_logic: "!(data$mobility == 5 & data$self_care == 5 & data$usual_activities == 5 & data$pain == 5 & data$anxiety == 5 & data$vas > 20)"
+  message: "All dimensions = 5 (extreme problems) but VAS >20 – implausible."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: 20
+
+EQ5D_LOG_012:
+  rule_id: "EQ5D_LOG_012"
+  rule_name: "vas_mobility_discrepancy"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "logical"
+  severity: "warning"
+  description: "If mobility=5, VAS should be ≤50"
+  data_elements:
+    - name: "mobility"
+    - name: "vas"
+  validation_logic: "!(data$mobility == 5 & data$vas > 50)"
+  message: "Unable to walk but VAS >50 – unusually high."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: 50
+
+# ---------- Temporal (4) ----------
+EQ5D_TEM_001:
+  rule_id: "EQ5D_TEM_001"
+  rule_name: "pre_post_vas_decrease_limit"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "temporal"
+  severity: "warning"
+  description: "Post‑operative VAS should not be >50 points worse than pre‑operative"
+  data_elements:
+    - name: "vas_pre"
+    - name: "vas_post"
+  validation_logic: "!(data$vas_post < data$vas_pre - 50)"
+  message: "Post‑operative VAS is more than 50 points worse than pre‑operative – review case."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: 50
+
+EQ5D_TEM_002:
+  rule_id: "EQ5D_TEM_002"
+  rule_name: "pre_post_mobility_worsening"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "temporal"
+  severity: "critical"
+  description: "Mobility should not worsen from pre to post"
+  data_elements:
+    - name: "mobility_pre"
+    - name: "mobility_post"
+  validation_logic: "data$mobility_post <= data$mobility_pre"
+  message: "Mobility worsened after treatment – investigate."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+EQ5D_TEM_003:
+  rule_id: "EQ5D_TEM_003"
+  rule_name: "pre_post_self_care_worsening"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "temporal"
+  severity: "critical"
+  description: "Self‑care should not worsen from pre to post"
+  data_elements:
+    - name: "self_care_pre"
+    - name: "self_care_post"
+  validation_logic: "data$self_care_post <= data$self_care_pre"
+  message: "Self‑care worsened after treatment – investigate."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+EQ5D_TEM_004:
+  rule_id: "EQ5D_TEM_004"
+  rule_name: "follow_up_interval"
+  version: "1.0.0"
+  instrument: "EQ-5D-5L"
+  category: "temporal"
+  severity: "warning"
+  description: "Follow‑up should be 3‑12 months post‑op"
+  data_elements:
+    - name: "date_pre"
+    - name: "date_post"
+  validation_logic: "as.numeric(difftime(data$date_post, data$date_pre, units='days')) >= 90 & as.numeric(difftime(data$date_post, data$date_pre, units='days')) <= 365"
+  message: "Follow‑up interval outside 3‑12 months."
+  reference: "NHS PROMs methodology"
+  enabled: true
+  threshold: null

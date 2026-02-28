@@ -1,0 +1,549 @@
+# ==================================================
+# PHQ-9 Validation Rules
+# Total: 29 (Syntactic:9, Range:7, Logical:10, Temporal:3)
+# ==================================================
+
+# ---------- Syntactic (9) ----------
+PHQ9_SYN_001:
+  rule_id: "PHQ9_SYN_001"
+  rule_name: "phq1_present"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "syntactic"
+  severity: "critical"
+  description: "PHQ-9 question 1 column must exist"
+  data_elements:
+    - name: "phq1"
+  validation_logic: "'phq1' %in% names(data)"
+  message: "Required column 'phq1' is missing."
+  reference: "Kroenke, Spitzer & Williams, 2001"
+  enabled: true
+  threshold: null
+
+PHQ9_SYN_002:
+  rule_id: "PHQ9_SYN_002"
+  rule_name: "phq2_present"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "syntactic"
+  severity: "critical"
+  description: "PHQ-9 question 2 column must exist"
+  data_elements:
+    - name: "phq2"
+  validation_logic: "'phq2' %in% names(data)"
+  message: "Required column 'phq2' is missing."
+  reference: "Kroenke, Spitzer & Williams, 2001"
+  enabled: true
+  threshold: null
+
+PHQ9_SYN_003:
+  rule_id: "PHQ9_SYN_003"
+  rule_name: "phq3_present"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "syntactic"
+  severity: "critical"
+  description: "PHQ-9 question 3 column must exist"
+  data_elements:
+    - name: "phq3"
+  validation_logic: "'phq3' %in% names(data)"
+  message: "Required column 'phq3' is missing."
+  reference: "Kroenke, Spitzer & Williams, 2001"
+  enabled: true
+  threshold: null
+
+PHQ9_SYN_004:
+  rule_id: "PHQ9_SYN_004"
+  rule_name: "phq4_present"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "syntactic"
+  severity: "critical"
+  description: "PHQ-9 question 4 column must exist"
+  data_elements:
+    - name: "phq4"
+  validation_logic: "'phq4' %in% names(data)"
+  message: "Required column 'phq4' is missing."
+  reference: "Kroenke, Spitzer & Williams, 2001"
+  enabled: true
+  threshold: null
+
+PHQ9_SYN_005:
+  rule_id: "PHQ9_SYN_005"
+  rule_name: "phq5_present"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "syntactic"
+  severity: "critical"
+  description: "PHQ-9 question 5 column must exist"
+  data_elements:
+    - name: "phq5"
+  validation_logic: "'phq5' %in% names(data)"
+  message: "Required column 'phq5' is missing."
+  reference: "Kroenke, Spitzer & Williams, 2001"
+  enabled: true
+  threshold: null
+
+PHQ9_SYN_006:
+  rule_id: "PHQ9_SYN_006"
+  rule_name: "phq6_present"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "syntactic"
+  severity: "critical"
+  description: "PHQ-9 question 6 column must exist"
+  data_elements:
+    - name: "phq6"
+  validation_logic: "'phq6' %in% names(data)"
+  message: "Required column 'phq6' is missing."
+  reference: "Kroenke, Spitzer & Williams, 2001"
+  enabled: true
+  threshold: null
+
+PHQ9_SYN_007:
+  rule_id: "PHQ9_SYN_007"
+  rule_name: "phq7_present"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "syntactic"
+  severity: "critical"
+  description: "PHQ-9 question 7 column must exist"
+  data_elements:
+    - name: "phq7"
+  validation_logic: "'phq7' %in% names(data)"
+  message: "Required column 'phq7' is missing."
+  reference: "Kroenke, Spitzer & Williams, 2001"
+  enabled: true
+  threshold: null
+
+PHQ9_SYN_008:
+  rule_id: "PHQ9_SYN_008"
+  rule_name: "phq8_present"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "syntactic"
+  severity: "critical"
+  description: "PHQ-9 question 8 column must exist"
+  data_elements:
+    - name: "phq8"
+  validation_logic: "'phq8' %in% names(data)"
+  message: "Required column 'phq8' is missing."
+  reference: "Kroenke, Spitzer & Williams, 2001"
+  enabled: true
+  threshold: null
+
+PHQ9_SYN_009:
+  rule_id: "PHQ9_SYN_009"
+  rule_name: "phq9_present"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "syntactic"
+  severity: "critical"
+  description: "PHQ-9 question 9 column must exist"
+  data_elements:
+    - name: "phq9"
+  validation_logic: "'phq9' %in% names(data)"
+  message: "Required column 'phq9' is missing."
+  reference: "Kroenke, Spitzer & Williams, 2001"
+  enabled: true
+  threshold: null
+
+# ---------- Range (7) ----------
+PHQ9_RAN_001:
+  rule_id: "PHQ9_RAN_001"
+  rule_name: "phq_range_valid"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "range"
+  severity: "critical"
+  description: "All PHQ-9 questions must be 0-3"
+  data_elements:
+    - name: "phq1"
+    - name: "phq2"
+    - name: "phq3"
+    - name: "phq4"
+    - name: "phq5"
+    - name: "phq6"
+    - name: "phq7"
+    - name: "phq8"
+    - name: "phq9"
+  validation_logic: "all(sapply(data[,paste0('phq', 1:9)], function(x) all(x %in% 0:3)))"
+  message: "All PHQ-9 questions must be between 0 and 3."
+  reference: "Kroenke, Spitzer & Williams, 2001"
+  enabled: true
+  threshold: null
+
+PHQ9_RAN_002:
+  rule_id: "PHQ9_RAN_002"
+  rule_name: "phq_numeric"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "range"
+  severity: "warning"
+  description: "All PHQ-9 questions should be numeric"
+  data_elements:
+    - name: "phq1"
+    - name: "phq2"
+    - name: "phq3"
+    - name: "phq4"
+    - name: "phq5"
+    - name: "phq6"
+    - name: "phq7"
+    - name: "phq8"
+    - name: "phq9"
+  validation_logic: "all(sapply(data[,paste0('phq', 1:9)], is.numeric))"
+  message: "One or more PHQ-9 questions are not numeric."
+  reference: "Kroenke, Spitzer & Williams, 2001"
+  enabled: true
+  threshold: null
+
+PHQ9_RAN_003:
+  rule_id: "PHQ9_RAN_003"
+  rule_name: "phq_total_range"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "range"
+  severity: "warning"
+  description: "Total PHQ-9 score should be 0-27"
+  data_elements:
+    - name: "phq_total"
+  validation_logic: "data$phq_total >= 0 & data$phq_total <= 27"
+  message: "Total PHQ-9 score should be between 0 and 27."
+  reference: "Kroenke, Spitzer & Williams, 2001"
+  enabled: true
+  threshold: null
+
+PHQ9_RAN_004:
+  rule_id: "PHQ9_RAN_004"
+  rule_name: "phq_no_missing"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "range"
+  severity: "critical"
+  description: "No missing values allowed in PHQ-9 questions"
+  data_elements:
+    - name: "phq1"
+    - name: "phq2"
+    - name: "phq3"
+    - name: "phq4"
+    - name: "phq5"
+    - name: "phq6"
+    - name: "phq7"
+    - name: "phq8"
+    - name: "phq9"
+  validation_logic: "all(sapply(data[,paste0('phq', 1:9)], function(x) all(!is.na(x))))"
+  message: "Missing values not allowed in PHQ-9 questions."
+  reference: "Kroenke, Spitzer & Williams, 2001"
+  enabled: true
+  threshold: null
+
+PHQ9_RAN_005:
+  rule_id: "PHQ9_RAN_005"
+  rule_name: "phq_integer"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "range"
+  severity: "warning"
+  description: "PHQ-9 questions should be integers"
+  data_elements:
+    - name: "phq1"
+    - name: "phq2"
+    - name: "phq3"
+    - name: "phq4"
+    - name: "phq5"
+    - name: "phq6"
+    - name: "phq7"
+    - name: "phq8"
+    - name: "phq9"
+  validation_logic: "all(sapply(data[,paste0('phq', 1:9)], function(x) all(x == round(x))))"
+  message: "PHQ-9 questions should be recorded as integers."
+  reference: "Kroenke, Spitzer & Williams, 2001"
+  enabled: true
+  threshold: null
+
+PHQ9_RAN_006:
+  rule_id: "PHQ9_RAN_006"
+  rule_name: "phq_total_calculation"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "range"
+  severity: "warning"
+  description: "Total score should match sum of individual questions"
+  data_elements:
+    - name: "phq_total"
+    - name: "phq1"
+    - name: "phq2"
+    - name: "phq3"
+    - name: "phq4"
+    - name: "phq5"
+    - name: "phq6"
+    - name: "phq7"
+    - name: "phq8"
+    - name: "phq9"
+  validation_logic: "data$phq_total == rowSums(data[,paste0('phq', 1:9)], na.rm=TRUE)"
+  message: "Total PHQ-9 score does not match sum of individual questions."
+  reference: "Kroenke, Spitzer & Williams, 2001"
+  enabled: true
+  threshold: null
+
+PHQ9_RAN_007:
+  rule_id: "PHQ9_RAN_007"
+  rule_name: "phq9_severity_consistency"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "range"
+  severity: "warning"
+  description: "PHQ-9 total should match severity classification"
+  data_elements:
+    - name: "phq_total"
+    - name: "phq_severity"
+  validation_logic: "(data$phq_total <= 4 & data$phq_severity == 'minimal') | (data$phq_total >= 5 & data$phq_total <= 9 & data$phq_severity == 'mild') | (data$phq_total >= 10 & data$phq_total <= 14 & data$phq_severity == 'moderate') | (data$phq_total >= 15 & data$phq_total <= 19 & data$phq_severity == 'moderately severe') | (data$phq_total >= 20 & data$phq_severity == 'severe')"
+  message: "PHQ-9 total score does not match severity classification."
+  reference: "Kroenke, Spitzer & Williams, 2001"
+  enabled: true
+  threshold: null
+
+# ---------- Logical (10) ----------
+PHQ9_LOG_001:
+  rule_id: "PHQ9_LOG_001"
+  rule_name: "anhedonia_consistency"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "logical"
+  severity: "warning"
+  description: "If anhedonia (Q1) is severe, other symptoms should be present"
+  data_elements:
+    - name: "phq1"
+    - name: "phq2"
+    - name: "phq3"
+    - name: "phq4"
+  validation_logic: "!(data$phq1 == 3 & rowSums(data[,c('phq2','phq3','phq4')]) <= 3)"
+  message: "Severe anhedonia but minimal other depressive symptoms - unusual pattern."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+PHQ9_LOG_002:
+  rule_id: "PHQ9_LOG_002"
+  rule_name: "mood_energy_consistency"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "logical"
+  severity: "warning"
+  description: "Mood (Q2) and energy (Q3) should be reasonably consistent"
+  data_elements:
+    - name: "phq2"
+    - name: "phq3"
+  validation_logic: "abs(data$phq2 - data$phq3) <= 2"
+  message: "Large discrepancy between mood and energy ratings - unusual."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: 2
+
+PHQ9_LOG_003:
+  rule_id: "PHQ9_LOG_003"
+  rule_name: "sleep_appetite_consistency"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "logical"
+  severity: "warning"
+  description: "Sleep (Q3) and appetite (Q4) disturbances often co-occur"
+  data_elements:
+    - name: "phq3"
+    - name: "phq4"
+  validation_logic: "!(data$phq3 >= 2 & data$phq4 == 0) | !(data$phq4 >= 2 & data$phq3 == 0)"
+  message: "Significant sleep or appetite disturbance without the other - unusual."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+PHQ9_LOG_004:
+  rule_id: "PHQ9_LOG_004"
+  rule_name: "concentration_worth_consistency"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "logical"
+  severity: "warning"
+  description: "Concentration (Q6) and worthlessness (Q7) often related"
+  data_elements:
+    - name: "phq6"
+    - name: "phq7"
+  validation_logic: "!(data$phq6 >= 2 & data$phq7 == 0) | !(data$phq7 >= 2 & data$phq6 == 0)"
+  message: "Concentration or worthlessness problems without the other - unusual."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+PHQ9_LOG_005:
+  rule_id: "PHQ9_LOG_005"
+  rule_name: "psychomotor_consistency"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "logical"
+  severity: "warning"
+  description: "Psychomotor changes (Q8) should align with overall severity"
+  data_elements:
+    - name: "phq8"
+    - name: "phq_total"
+  validation_logic: "!(data$phq8 >= 2 & data$phq_total <= 9)"
+  message: "Psychomotor changes but overall depression score is minimal - unusual."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+PHQ9_LOG_006:
+  rule_id: "PHQ9_LOG_006"
+  rule_name: "suicidal_severity_consistency"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "logical"
+  severity: "critical"
+  description: "Suicidal thoughts (Q9) should align with overall severity"
+  data_elements:
+    - name: "phq9"
+    - name: "phq_total"
+  validation_logic: "!(data$phq9 >= 2 & data$phq_total <= 14)"
+  message: "Suicidal thoughts but overall depression score is mild or moderate - requires review."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+PHQ9_LOG_007:
+  rule_id: "PHQ9_LOG_007"
+  rule_name: "all_zero_total_consistency"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "logical"
+  severity: "warning"
+  description: "If all questions = 0, total should be 0"
+  data_elements:
+    - name: "phq1"
+    - name: "phq2"
+    - name: "phq3"
+    - name: "phq4"
+    - name: "phq5"
+    - name: "phq6"
+    - name: "phq7"
+    - name: "phq8"
+    - name: "phq9"
+    - name: "phq_total"
+  validation_logic: "!(all(sapply(data[,paste0('phq', 1:9)], function(x) x == 0)) & data$phq_total != 0)"
+  message: "All questions indicate no symptoms but total score is not 0 - inconsistent."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+PHQ9_LOG_008:
+  rule_id: "PHQ9_LOG_008"
+  rule_name: "all_severe_total_consistency"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "logical"
+  severity: "critical"
+  description: "If all questions = 3, total should be 27"
+  data_elements:
+    - name: "phq1"
+    - name: "phq2"
+    - name: "phq3"
+    - name: "phq4"
+    - name: "phq5"
+    - name: "phq6"
+    - name: "phq7"
+    - name: "phq8"
+    - name: "phq9"
+    - name: "phq_total"
+  validation_logic: "!(all(sapply(data[,paste0('phq', 1:9)], function(x) x == 3)) & data$phq_total != 27)"
+  message: "All questions indicate severe symptoms but total score is not 27 - inconsistent."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+PHQ9_LOG_009:
+  rule_id: "PHQ9_LOG_009"
+  rule_name: "core_symptom_consistency"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "logical"
+  severity: "warning"
+  description: "Core symptoms (Q1, Q2) should be present if total is high"
+  data_elements:
+    - name: "phq1"
+    - name: "phq2"
+    - name: "phq_total"
+  validation_logic: "!(data$phq_total >= 15 & (data$phq1 <= 1 | data$phq2 <= 1))"
+  message: "High total depression score but core symptoms are minimal - unusual."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+PHQ9_LOG_010:
+  rule_id: "PHQ9_LOG_010"
+  rule_name: "somatic_cognitive_consistency"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "logical"
+  severity: "warning"
+  description: "Somatic and cognitive symptoms should be reasonably balanced"
+  data_elements:
+    - name: "phq3"
+    - name: "phq4"
+    - name: "phq5"
+    - name: "phq6"
+    - name: "phq7"
+  validation_logic: "abs(rowSums(data[,c('phq3','phq4','phq5')]) - rowSums(data[,c('phq6','phq7')])) <= 3"
+  message: "Large imbalance between somatic and cognitive symptoms - unusual."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: 3
+
+# ---------- Temporal (3) ----------
+PHQ9_TEM_001:
+  rule_id: "PHQ9_TEM_001"
+  rule_name: "pre_post_improvement"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "temporal"
+  severity: "warning"
+  description: "Post-treatment score should be better than baseline"
+  data_elements:
+    - name: "phq_total_pre"
+    - name: "phq_total_post"
+  validation_logic: "data$phq_total_post <= data$phq_total_pre"
+  message: "Post-treatment depression score worse than baseline - review case."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: null
+
+PHQ9_TEM_002:
+  rule_id: "PHQ9_TEM_002"
+  rule_name: "reasonable_improvement"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "temporal"
+  severity: "warning"
+  description: "Should show reasonable improvement (at least 5 points)"
+  data_elements:
+    - name: "phq_total_pre"
+    - name: "phq_total_post"
+  validation_logic: "!(data$phq_total_pre - data$phq_total_post < 5 & data$phq_total_pre >= 10)"
+  message: "Minimal improvement despite moderate baseline depression - unusual."
+  reference: "Clinical consultation"
+  enabled: true
+  threshold: 5
+
+PHQ9_TEM_003:
+  rule_id: "PHQ9_TEM_003"
+  rule_name: "follow_up_interval"
+  version: "1.0.0"
+  instrument: "PHQ-9"
+  category: "temporal"
+  severity: "warning"
+  description: "Follow-up should be 4-12 weeks after baseline"
+  data_elements:
+    - name: "date_pre"
+    - name: "date_post"
+  validation_logic: "as.numeric(difftime(data$date_post, data$date_pre, units='days')) >= 28 & as.numeric(difftime(data$date_post, data$date_pre, units='days')) <= 84"
+  message: "Follow-up interval outside 4-12 weeks."
+  reference: "Clinical guidelines"
+  enabled: true
+  threshold: null

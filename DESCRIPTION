@@ -1,0 +1,19 @@
+Package: PROMsValidator
+Title: Rule‑Based Validation for Patient‑Reported Outcome Measures
+Version: 0.1.0
+Authors@R: person("Your", "Name", email = "your.email@example.com",
+                  role = c("aut", "cre"))
+Description: Implements validation rules for EQ-5D-5L, PHQ-9, and Oxford Knee Score
+             using YAML rule definitions. Designed for use in the PROMs quality dashboard.
+License: MIT
+Encoding: UTF-8
+LazyData: true
+Imports:
+    dplyr (>= 1.0.0),
+    tidyr,
+    purrr,
+    yaml,
+    lubridate
+Suggests:
+    testthat (>= 3.0.0)
+RoxygenNote: 7.3.3
