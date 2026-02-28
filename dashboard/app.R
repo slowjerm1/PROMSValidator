@@ -1,3 +1,7 @@
+# Set maximum file upload size (500MB) and optimize for large datasets
+options(shiny.maxRequestSize = 500 * 1024^2)
+options(shiny.trace = FALSE)  # Disable tracing for better performance
+
 library(shiny)
 library(shinydashboard)
 library(DT)
@@ -12,6 +16,7 @@ library(lubridate)
 source("modules/data_preprocessing.R")
 source("modules/visualization_module.R")
 source("modules/admin_rule_module.R")
+source("modules/enhanced_upload.R")
 
 ui <- dashboardPage(
   dashboardHeader(title = "PROMs Data Quality Dashboard"),
@@ -48,6 +53,13 @@ ui <- dashboardPage(
                     
                     conditionalPanel(
                       condition = "input.data_source == 'upload'",
+                      div(style = "margin-bottom: 10px; color: #666; font-size: 0.9em;",
+                        icon("info-circle"), " Maximum file size: 500MB. Supports CSV, Excel (.xlsx, .xls) formats."
+                      ),
+                      div(style = "margin-bottom: 10px;",
+                        HTML("<strong>Upload Progress:</strong>"),
+                        uiOutput("upload_progress")
+                      ),
                       fileInput("file", "Upload PROMs Data:",
                                 accept = c(
                                   "text/csv",
@@ -58,7 +70,10 @@ ui <- dashboardPage(
                                   ".xlsx",
                                   ".xls"
                                 ),
-                                placeholder = "Drag and drop files here (supports: .csv, .xlsx, .xls)")
+                                placeholder = "Drag and drop files here (supports: .csv, .xlsx, .xls)",
+                                multiple = FALSE,
+                                buttonLabel = "Browse...",
+                                width = "100%")
                     ),
                     
                     conditionalPanel(
@@ -150,16 +165,44 @@ ui <- dashboardPage(
 server <- function(input, output, session) {
   uploaded_data <- reactiveVal(NULL)
   validation_results <- reactiveVal(NULL)
+  
+  # Upload progress indicator
+  output$upload_progress <- renderUI({
+    if (is.null(input$file)) {
+      span("No file selected", style = "color: #999;")
+    } else {
+      file_size <- round(input$file$size / 1024 / 1024, 2)  # Convert to MB
+      span(paste("File:", input$file$name, "(", file_size, "MB)"), 
+           style = "color: #28a745; font-weight: bold;")
+    }
+  })
 
-  # Enhanced file upload with preprocessing
+  # Enhanced file upload with preprocessing and progress
   observeEvent(input$file, {
     req(input$file$datapath)
     
+    # Check file size
+    file_size_mb <- input$file$size / 1024 / 1024
+    if (file_size_mb > 500) {
+      showNotification("File size exceeds 500MB limit. Please use a smaller file.", type = "error")
+      return(NULL)
+    }
+    
+    # Show loading notification
+    showNotification(paste("Loading", input$file$name, "(", round(file_size_mb, 1), "MB)..."), 
+                   type = "message", duration = NULL)
+    
     tryCatch({
-      # Use new preprocessing function
-      processed_data <- preprocess_proms_data(input$file)
+      # Use enhanced upload processing
+      processed_data <- process_uploaded_file(input$file, max_size_mb = 500, chunk_size = 10000)
       uploaded_data(processed_data)
-      showNotification("Data loaded and preprocessed successfully!", type = "message")
+      
+      # Show success message with data info
+      upload_info <- attr(processed_data, "upload_info")
+      showNotification(
+        paste("Successfully loaded", upload_info$rows, "rows and", upload_info$columns, "columns!"),
+        type = "success"
+      )
     }, error = function(e) {
       # Check file extension with simpler approach
       file_name <- input$file$name
@@ -225,12 +268,15 @@ server <- function(input, output, session) {
 
   # Load example data with preprocessing
   observeEvent(input$load_example, {
-    # Check multiple possible file paths
+    # Check for dashboard-specific data first
     possible_paths <- c(
+      "data/dashboard_test_data.csv",
+      "dashboard/data/dashboard_test_data.csv",
+      file.path(getwd(), "data", "dashboard_test_data.csv"),
+      file.path(getwd(), "dashboard", "data", "dashboard_test_data.csv"),
+      # Fallback to original data
       "data/synthetic_data_dirty.csv",
-      "dashboard/data/synthetic_data_dirty.csv",
-      file.path(getwd(), "data", "synthetic_data_dirty.csv"),
-      file.path(getwd(), "dashboard", "data", "synthetic_data_dirty.csv")
+      "dashboard/data/synthetic_data_dirty.csv"
     )
     
     # Find the first existing file
