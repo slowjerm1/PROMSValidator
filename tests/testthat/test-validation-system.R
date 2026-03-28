@@ -3,14 +3,19 @@ library(dplyr)
 library(yaml)
 
 # Load our validation functions
-source("R/validate.R")
-source("R/load_complex_rules.R")
+# source removed
+# source removed
 
 cat("=== PROMs Validation System Test ===\n\n")
 
 # Load the synthetic data
 cat("📂 Loading synthetic data...\n")
+# Try relative to root first, then relative to test file
 data_path <- "dashboard/data/synthetic_data_dirty.csv"
+if (!file.exists(data_path)) {
+  data_path <- "../../dashboard/data/synthetic_data_dirty.csv"
+}
+
 if (file.exists(data_path)) {
   synthetic_data <- read.csv(data_path)
   cat("  ✅ Loaded", nrow(synthetic_data), "records\n")
@@ -22,14 +27,17 @@ if (file.exists(data_path)) {
 # Test each instrument separately
 instruments <- list(
   eq5d = list(
+    name = "EQ-5D-5L",
     cols = c("mobility", "self_care", "usual_activities", "pain", "anxiety", "vas"),
     rules_file = "inst/rules/eq5d_rules.yml"
   ),
   phq9 = list(
+    name = "PHQ-9",
     cols = paste0("phq", 1:9),
     rules_file = "inst/rules/phq9_rules.yml"
   ),
   oks = list(
+    name = "Oxford Knee Score",
     cols = paste0("oks", 1:12),
     rules_file = "inst/rules/oks_rules.yml"
   )
@@ -38,9 +46,8 @@ instruments <- list(
 results <- list()
 
 for (instrument_name in names(instruments)) {
-  cat("🔍 Testing", toupper(instrument_name), "validation...\n")
-  
   instrument_info <- instruments[[instrument_name]]
+  cat(paste0("🔍 Testing ", instrument_name, " validation...\n"))
   
   # Check if required columns exist
   missing_cols <- setdiff(instrument_info$cols, colnames(synthetic_data))
@@ -49,9 +56,9 @@ for (instrument_name in names(instruments)) {
     next
   }
   
-  # Load rules
+  # Load rules for this instrument
   tryCatch({
-    rules <- load_rules("inst/rules", instruments = instrument_name)
+    rules <- load_rules(system.file("rules", package = "PROMsValidator"), instruments = instrument_info$name)
     cat("  ✅ Loaded", nrow(rules), "rules\n")
     
     # Use the rules dataframe directly for validation

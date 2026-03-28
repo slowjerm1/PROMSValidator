@@ -2,7 +2,11 @@
 cat("Testing updated check_rules.R script...\n\n")
 
 # Source the updated script
-source("check_rules.R")
+if (file.exists("check_rules.R")) {
+  source("check_rules.R")
+} else if (file.exists("../../check_rules.R")) {
+  source("../../check_rules.R")
+}
 
 cat("✅ Script loaded successfully!\n\n")
 cat("Expected output should now show:\n")

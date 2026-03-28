@@ -176,30 +176,45 @@ aggregate_by_provider <- function(data, results) {
   # Match validation results to original data
   if (is.data.frame(results)) {
     data_with_results <- data
-    data_with_results$.violation_count <- 0
-    data_with_results$.critical_count <- 0
     
-    # Add violation counts if available
-    if ("record_id" %in% results$names && "violation_count" %in% results$names) {
-      # Simple merge by record_id
-      violation_counts <- results[, c("record_id", "violation_count", "critical_count")]
-      data_with_results <- merge(data_with_results, violation_counts, 
-                            by = "record_id", all.x = TRUE)
-      data_with_results$violation_count[is.na(data_with_results$violation_count)] <- 0
-      data_with_results$critical_count[is.na(data_with_results$critical_count)] <- 0
+    # Identify record ID column
+    record_col <- if ("record_id" %in% names(results)) "record_id" else "id"
+    
+    # Identify violation count columns
+    viol_col <- if (".violation_count" %in% names(results)) ".violation_count" else if ("violation_count" %in% names(results)) "violation_count" else NULL
+    crit_col <- if (".critical_count" %in% names(results)) ".critical_count" else if ("critical_count" %in% names(results)) "critical_count" else NULL
+    
+    if (!is.null(viol_col) && !is.null(crit_col)) {
+      violation_counts <- results[, c(record_col, viol_col, crit_col)]
+      names(violation_counts) <- c("record_id", "v_count", "c_count")
+      
+      data_with_results <- data_with_results %>%
+        dplyr::left_join(violation_counts, by = "record_id")
+      
+      data_with_results$v_count[is.na(data_with_results$v_count)] <- 0
+      data_with_results$c_count[is.na(data_with_results$c_count)] <- 0
+      
+      provider_stats <- data_with_results %>%
+        dplyr::group_by(provider) %>%
+        dplyr::summarise(
+          records = dplyr::n(),
+          violations = sum(v_count > 0, na.rm = TRUE),
+          critical = sum(c_count > 0, na.rm = TRUE),
+          violation_rate = sum(v_count > 0, na.rm = TRUE) / dplyr::n(),
+          .groups = "drop"
+        )
+      return(provider_stats)
     }
-  } else {
-    data_with_results$.violation_count <- 0
-    data_with_results$critical_count <- 0
   }
   
-  provider_stats <- data_with_results %>%
+  # Default if results missing or incorrect
+  provider_stats <- data %>%
     dplyr::group_by(provider) %>%
     dplyr::summarise(
       records = dplyr::n(),
-      violations = sum(.violation_count, na.rm = TRUE),
-      critical = sum(.critical_count, na.rm = TRUE),
-      violation_rate = sum(.violation_count, na.rm = TRUE) / dplyr::n(),
+      violations = 0,
+      critical = 0,
+      violation_rate = 0,
       .groups = "drop"
     )
   

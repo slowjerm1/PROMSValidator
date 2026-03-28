@@ -2,8 +2,8 @@
 cat("=== PROMs Validation Improvements Demo ===\n\n")
 
 # Load the improved functions
-source("R/load_complex_rules.R")
-source("R/validate.R")
+# source removed
+# source removed
 
 cat("🔧 Testing Improved load_rules() Function\n")
 cat("==========================================\n\n")
@@ -11,7 +11,7 @@ cat("==========================================\n\n")
 # Test 1: Schema validation in load_rules()
 cat("1️⃣ Schema Validation Test:\n")
 tryCatch({
-  rules <- load_rules("inst/rules")
+  rules <- load_rules(system.file("rules", package = "PROMsValidator"))
   cat("  ✅ Successfully loaded", nrow(rules), "validated rules\n")
   cat("  📋 Categories:", paste(unique(rules$category), collapse = ", "), "\n")
   cat("  🎯 Instruments:", paste(unique(rules$instrument), collapse = ", "), "\n")
@@ -25,7 +25,7 @@ tryCatch({
 
 # Test 2: Category-based processing
 cat("2️⃣ Category-Based Processing Test:\n")
-rules <- load_rules("inst/rules")
+rules <- load_rules(system.file("rules", package = "PROMsValidator"))
 category_order <- c("syntactic", "range", "logical", "temporal")
 categories <- intersect(category_order, unique(rules$category))
 
@@ -60,10 +60,10 @@ cat("\n")
 
 # Test 4: Full validation with synthetic data
 cat("4️⃣ Full Validation Test with Synthetic Data:\n")
-if (file.exists("dashboard/data/synthetic_data_dirty.csv")) {
+if (file.exists(file.path("dashboard", "data", "synthetic_data_dirty.csv"))) {
   tryCatch({
     # Load a small subset for demo
-    data <- read.csv("dashboard/data/synthetic_data_dirty.csv")
+    data <- read.csv(file.path("dashboard", "data", "synthetic_data_dirty.csv"))
     data_subset <- data[1:50, ]  # First 50 records
     
     cat("  📊 Loaded", nrow(data_subset), "test records\n")
@@ -72,7 +72,7 @@ if (file.exists("dashboard/data/synthetic_data_dirty.csv")) {
     result <- validate_proms_data(
       data = data_subset,
       instruments = "phq9",
-      rule_repository = "inst/rules",
+      rule_repository = system.file("rules", package = "PROMsValidator"),
       return_type = "full"
     )
     

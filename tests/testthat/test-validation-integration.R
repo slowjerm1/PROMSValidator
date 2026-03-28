@@ -1,16 +1,16 @@
 test_that("validation system works with synthetic data", {
   # Skip test if data file doesn't exist
-  skip_if_not(file.exists("dashboard/data/synthetic_data_dirty.csv"))
+  skip_if_not(file.exists(file.path("dashboard", "data", "synthetic_data_dirty.csv")))
   
   # Load required functions
-  source("R/validate.R")
-  source("R/load_complex_rules.R")
+  # source removed
+  # source removed
   
   # Load test data
-  data <- read.csv("dashboard/data/synthetic_data_dirty.csv")
+  data <- read.csv(file.path("dashboard", "data", "synthetic_data_dirty.csv"))
   
   # Test PHQ-9 validation
-  phq9_rules <- load_rules("inst/rules", instruments = "phq9")
+  phq9_rules <- load_rules(system.file("rules", package = "PROMsValidator"), instruments = "phq9")
   expect_s3_class(phq9_rules, "tbl_df")
   expect_gt(nrow(phq9_rules), 0)  # Should have rules
   
@@ -49,13 +49,13 @@ test_that("validation system works with synthetic data", {
 })
 
 test_that("rule loading works for all instruments", {
-  source("R/load_complex_rules.R")
+  # source removed
   
   # Test each instrument
-  instruments <- c("eq5d", "phq9", "oks")
+  instruments <- c("EQ-5D-5L", "PHQ-9", "Oxford Knee Score")
   
   for (instrument in instruments) {
-    rules <- load_rules("inst/rules", instruments = instrument)
+    rules <- load_rules(system.file("rules", package = "PROMsValidator"), instruments = instrument)
     
     expect_s3_class(rules, "tbl_df")
     expect_gt(nrow(rules), 0)
@@ -69,9 +69,9 @@ test_that("rule loading works for all instruments", {
 })
 
 test_that("data quality checks work", {
-  skip_if_not(file.exists("dashboard/data/synthetic_data_dirty.csv"))
+  skip_if_not(file.exists(file.path("dashboard", "data", "synthetic_data_dirty.csv")))
   
-  data <- read.csv("dashboard/data/synthetic_data_dirty.csv")
+  data <- read.csv(file.path("dashboard", "data", "synthetic_data_dirty.csv"))
   
   # Check expected columns exist
   expect_true("patient_id" %in% names(data))

@@ -36,8 +36,15 @@ load_rules <- function(rule_path = system.file("rules", package = "PROMsValidato
                  reference      = "reference",
                  enabled        = "enabled",
                  threshold      = "threshold"
-    ) %>%
-    dplyr::filter(enabled == TRUE)
+    )
+
+  # Ensure 'enabled' is logical and has a default
+  if ("enabled" %in% names(rules_df)) {
+    rules_df$enabled <- as.logical(rules_df$enabled)
+    rules_df$enabled[is.na(rules_df$enabled)] <- TRUE
+  } else {
+    rules_df$enabled <- TRUE
+  }
 
   # Filter by instrument if requested
   if (!is.null(instruments)) {

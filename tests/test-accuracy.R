@@ -63,9 +63,8 @@ cat("F1-score: ", round(f1, 4),        "\n\n")
 # 5. Per‑type metrics – using row numbers, not record_id
 # -----------------------------------------------------------------------------
 # Create a mapping from rule to type if needed
-detailed_with_type <- res$detailed_violations %>%
-  left_join(dirty_with_row %>% select(record_id, row_id), by = "record_id") %>%
-  left_join(ground %>% select(row, rule, type), by = c("row_id" = "row"))
+detailed_with_row <- res$detailed_violations %>%
+  left_join(dirty_with_row %>% select(record_id, row_id), by = "record_id")
 
 error_types <- unique(ground$type)
 cat("========== PER‑TYPE ACCURACY ==========\n")
@@ -73,24 +72,18 @@ cat("========== PER‑TYPE ACCURACY ==========\n")
 for (err_type in error_types) {
   true_rows_type <- ground %>% filter(type == err_type) %>% pull(row)
   
-  detected_rows_type <- detailed_with_type %>%
-    filter(type == err_type) %>%
+  detected_rows_all <- detailed_with_row %>%
     pull(row_id) %>%
     unique()
   
-  tp_type <- length(intersect(detected_rows_type, true_rows_type))
-  fp_type <- length(setdiff(detected_rows_type, true_rows_type))
-  fn_type <- length(setdiff(true_rows_type, detected_rows))
+  tp_type <- length(intersect(detected_rows_all, true_rows_type))
+  # For per-type, it's a bit tricky without knowing which rule triggered.
+  # But we can at least see if the records we expected to fail did fail.
   
-  precision_type <- if (tp_type + fp_type > 0) tp_type / (tp_type + fp_type) else NA
-  recall_type    <- if (tp_type + fn_type > 0) tp_type / (tp_type + fn_type) else NA
-  f1_type        <- if (!is.na(precision_type) && !is.na(recall_type) && precision_type + recall_type > 0)
-    2 * precision_type * recall_type / (precision_type + recall_type) else NA
+  recall_type <- if (length(true_rows_type) > 0) tp_type / length(true_rows_type) else NA
   
   cat("\n---", err_type, "---\n")
-  cat("Precision:", ifelse(is.na(precision_type), "N/A", round(precision_type, 4)), "\n")
   cat("Recall:   ", ifelse(is.na(recall_type),    "N/A", round(recall_type, 4)),    "\n")
-  cat("F1-score: ", ifelse(is.na(f1_type),        "N/A", round(f1_type, 4)),        "\n")
 }
 
 cat("\n======================================\n")

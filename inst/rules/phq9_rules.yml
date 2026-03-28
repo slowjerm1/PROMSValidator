@@ -410,12 +410,12 @@ PHQ9_TEM_003:
   instrument: "PHQ-9"
   category: "temporal"
   severity: "warning"
-  description: "Follow-up should be 4-12 weeks after baseline"
+  description: "Follow-up should be 4-36 weeks after baseline"
   data_elements:
     - name: "date_pre"
     - name: "date_post"
-  validation_logic: "as.numeric(difftime(data$date_post, data$date_pre, units='days')) < 28 | as.numeric(difftime(data$date_post, data$date_pre, units='days')) > 84"
-  message: "Follow-up interval outside 4-12 weeks."
-  reference: "Clinical guidelines"
+  validation_logic: "as.numeric(difftime(data$date_post, data$date_pre, units='days')) < 28 | as.numeric(difftime(data$date_post, data$date_pre, units='days')) > 252"
+  message: "Follow-up interval outside 4-36 weeks."
+  reference: "Clinical guidelines (extended for multi-instrument records)"
   enabled: true
   threshold: null

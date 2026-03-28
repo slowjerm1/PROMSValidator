@@ -20,6 +20,11 @@ validate_proms_data <- function(data,
       rules <- rules %>% dplyr::filter(instrument %in% instruments)
     }
   }
+  
+  # Filter only enabled rules
+  if ("enabled" %in% names(rules)) {
+    rules <- rules %>% dplyr::filter(enabled)
+  }
 
   # Ensure required identifier columns exist
   if (!"patient_id" %in% names(data)) data$patient_id <- NA_character_
@@ -48,10 +53,17 @@ validate_proms_data <- function(data,
     for (i in seq_len(nrow(cat_rules))) {
       rule <- cat_rules[i, ]
 
-      # Extract required column names
-      req_cols <- purrr::map_chr(rule$data_elements[[1]], "name")
+      # Extract required column names safely
+      req_cols <- tryCatch({
+        if (is.list(rule$data_elements[[1]])) {
+          purrr::map_chr(rule$data_elements[[1]], "name")
+        } else {
+          as.character(rule$data_elements[[1]])
+        }
+      }, error = function(e) "unknown")
+      
       missing <- setdiff(req_cols, names(data))
-      if (length(missing) > 0) {
+      if (length(missing) > 0 && !all(missing == "unknown")) {
         warning(sprintf("Rule %s: missing columns: %s",
                         rule$rule_id, paste(missing, collapse = ", ")))
         next

@@ -3,7 +3,7 @@ library(yaml)
 library(dplyr)
 
 # Test the new load_rules function
-source("R/load_complex_rules.R")
+# source removed
 
 # Test loading each instrument
 instruments <- c("eq5d", "phq9", "oks")
@@ -12,7 +12,7 @@ for (instrument in instruments) {
   cat("Testing", instrument, "rule loading...\n")
   
   tryCatch({
-    rules <- load_rules("inst/rules", instruments = instrument)
+    rules <- load_rules(system.file("rules", package = "PROMsValidator"), instruments = instrument)
     cat("  Successfully loaded", instrument, "rules\n")
     cat("  Found", nrow(rules), "validation rules\n")
     cat("  Categories:", paste(unique(rules$category), collapse = ", "), "\n")

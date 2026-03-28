@@ -21,8 +21,12 @@ cat("    │   ├── test-clean-validation.R\n")
 cat("    │   └── test-load-rules.R\n")
 cat("    └── testthat.R\n\n")
 
+# Load the package logic
+cat("📦 Loading package logic with devtools::load_all()...\n")
+devtools::load_all(".")
+
 # Run all tests
-cat("🧪 Running testthat tests...\n")
+cat("🧪 Running tests with testthat::test_dir()...\n")
 test_results <- test_dir("tests/testthat")
 
 # Display summary

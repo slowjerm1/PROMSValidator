@@ -4,9 +4,17 @@ library(yaml)
 
 cat("=== Quick Validation Test ===\n\n")
 
-# Load synthetic data
+# Load the synthetic data
+cat("📂 Loading synthetic data...\n")
+# Try relative to root first, then relative to test file
 data_path <- "dashboard/data/synthetic_data_dirty.csv"
-synthetic_data <- read.csv(data_path)
+if (!file.exists(data_path)) {
+  data_path <- "../../dashboard/data/synthetic_data_dirty.csv"
+}
+
+if (file.exists(data_path)) {
+  synthetic_data <- read.csv(data_path)
+}
 
 cat("📊 Data Overview:\n")
 cat("  - Records:", nrow(synthetic_data), "\n")
@@ -59,7 +67,7 @@ test_results <- list()
 
 # Test PHQ-9 range rule
 phq9_data <- synthetic_data[, phq9_cols]
-phq9_violations <- rowSums(sapply(phq9_data, function(x) x < 0 | x > 3, na.rm = TRUE)) > 0
+phq9_violations <- rowSums(sapply(phq9_data, function(x) x < 0 | x > 3)) > 0
 test_results$phq9_range <- sum(phq9_violations)
 cat("  PHQ-9 range violations (0-3):", test_results$phq9_range, "records\n")
 
