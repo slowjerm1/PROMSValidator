@@ -13,7 +13,6 @@ library(tibble)
 
 # Source modules
 source("modules/data_preprocessing.R")
-source("modules/quality_metrics.R")
 source("modules/visualization_module.R")
 source("modules/admin_rule_module.R")
 

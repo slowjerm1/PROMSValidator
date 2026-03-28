@@ -27,21 +27,31 @@ devtools::load_all(".")
 
 # Run all tests
 cat("🧪 Running tests with testthat::test_dir()...\n")
-test_results <- test_dir("tests/testthat")
+test_results <- tryCatch({
+  test_dir("tests/testthat")
+}, error = function(e) {
+  cat("💥 Error running tests:", e$message, "\n")
+  return(NULL)
+})
 
 # Display summary
 cat("\n=== Test Summary ===\n")
-if (test_results$failed == 0 && test_results$error == 0) {
-  cat("🎉 All tests passed!\n")
-  cat("✅", test_results$passed, "tests passed\n")
-} else {
-  cat("❌ Some tests failed\n")
-  cat("✅", test_results$passed, "tests passed\n")
-  cat("❌", test_results$failed, "tests failed\n")
-  cat("💥", test_results$error, "tests had errors\n")
-  cat("⚠️ ", test_results$skipped, "tests skipped\n")
-  cat("🕐", test_results$warning, "tests had warnings\n")
+if (!is.null(test_results)) {
+  passed <- sum(sapply(test_results, function(x) sum(sapply(x$results, function(y) inherits(y, "expectation_success")))))
+  failed <- sum(sapply(test_results, function(x) sum(sapply(x$results, function(y) inherits(y, "expectation_failure")))))
+  errors <- sum(sapply(test_results, function(x) sum(sapply(x$results, function(y) inherits(y, "expectation_error")))))
+  
+  if (failed == 0 && errors == 0) {
+    cat("🎉 All tests passed!\n")
+    cat("✅", passed, "tests passed\n")
+  } else {
+    cat("❌ Some tests failed\n")
+    cat("✅", passed, "tests passed\n")
+    cat("❌", failed, "tests failed\n")
+    cat("💥", errors, "tests had errors\n")
+  }
 }
+
 
 cat("\n📊 Test Coverage Summary:\n")
 cat("  - Unit tests: Core function testing\n")

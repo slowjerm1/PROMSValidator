@@ -2,22 +2,15 @@
 library(yaml)
 library(dplyr)
 
-# Test the new load_rules function
-# source removed
-
-# Test loading each instrument
-instruments <- c("eq5d", "phq9", "oks")
-
-for (instrument in instruments) {
-  cat("Testing", instrument, "rule loading...\n")
+test_that("load_rules works for each instrument", {
+  # Test loading each instrument
+  instruments <- c("EQ-5D-5L", "PHQ-9", "Oxford Knee Score")
   
-  tryCatch({
+  for (instrument in instruments) {
     rules <- load_rules(system.file("rules", package = "PROMsValidator"), instruments = instrument)
-    cat("  Successfully loaded", instrument, "rules\n")
-    cat("  Found", nrow(rules), "validation rules\n")
-    cat("  Categories:", paste(unique(rules$category), collapse = ", "), "\n")
-    cat("\n")
-  }, error = function(e) {
-    cat("  Failed to load", instrument, "rules:", e$message, "\n\n")
-  })
-}
+    expect_gt(nrow(rules), 0)
+    expect_true(all(rules$instrument == instrument))
+    expect_type(rules$validation_logic, "character")
+  }
+})
+
