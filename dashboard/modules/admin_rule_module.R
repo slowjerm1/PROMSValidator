@@ -11,6 +11,7 @@ adminRuleModuleUI <- function(id) {
               ),
               div(
                 actionButton(ns("add_btn"), "Add New Rule", icon = icon("plus"), class = "btn-info"),
+                actionButton(ns("edit_btn"), "Edit Rule", icon = icon("edit"), class = "btn-primary", style = "margin-left: 10px;"),
                 actionButton(ns("reset_btn"), "Reset Defaults", icon = icon("undo"), class = "btn-warning", style = "margin-left: 10px;"),
                 actionButton(ns("apply_btn"), "Apply Changes", icon = icon("check"), class = "btn-success", style = "margin-left: 10px;")
               )
@@ -115,6 +116,67 @@ adminRuleModuleServer <- function(id, credentials, shared_rules_data) {
       state$rules <- dplyr::bind_rows(state$rules, new_row)
       removeModal()
       showNotification("Rule added.")
+    })
+    
+    # Edit Modal
+    observeEvent(input$edit_btn, {
+      req(state$selected_id)
+      
+      # Get the selected rule data
+      rule <- state$rules[state$rules$rule_id == state$selected_id, ]
+      
+      showModal(modalDialog(
+        title = "Edit Rule", size = "l",
+        textInput(ns("edit_id"), "Rule ID:", value = as.character(rule$rule_id)),
+        textInput(ns("edit_name"), "Name:", value = as.character(rule$rule_name)),
+        fluidRow(
+          column(4, selectInput(ns("edit_inst"), "Instrument:", choices = c("EQ-5D-5L", "PHQ-9", "Oxford Knee Score", "General"), selected = as.character(rule$instrument))),
+          column(4, selectInput(ns("edit_cat"), "Category:", choices = c("syntactic", "range", "logical", "temporal"), selected = as.character(rule$category))),
+          column(4, selectInput(ns("edit_sev"), "Severity:", choices = c("critical", "warning"), selected = as.character(rule$severity)))
+        ),
+        textAreaInput(ns("edit_logic"), "Logic (R):", value = as.character(rule$validation_logic), rows = 3),
+        textAreaInput(ns("edit_msg"), "Message:", value = as.character(rule$message), rows = 2),
+        footer = tagList(modalButton("Cancel"), actionButton(ns("confirm_edit"), "Save Changes", class = "btn-primary"))
+      ))
+    })
+    
+    observeEvent(input$confirm_edit, {
+      req(state$selected_id, input$edit_id, input$edit_name, input$edit_logic)
+      
+      # Get the original rule for logging
+      original_rule <- state$rules[state$rules$rule_id == state$selected_id, ]
+      
+      # Create updated rule
+      updated_rule <- data.frame(
+        rule_id = input$edit_id, rule_name = input$edit_name, version = "1.0.0",
+        instrument = input$edit_inst, category = input$edit_cat, severity = input$edit_sev,
+        description = "", validation_logic = input$edit_logic, message = input$edit_msg,
+        reference = original_rule$reference, enabled = original_rule$enabled, 
+        threshold = original_rule$threshold, stringsAsFactors = FALSE
+      )
+      
+      # Detect cols
+      cols <- unique(gsub("data\\$", "", regmatches(input$edit_logic, gregexpr("data\\$[a-zA-Z0-9_]+", input$edit_logic))[[1]]))
+      if (length(cols) == 0) cols <- "unknown"
+      updated_rule$data_elements <- list(lapply(cols, function(x) list(name = x)))
+      
+      # Log the rule update
+      log_change("update", state$selected_id, original_rule, updated_rule)
+      
+      # Replace the rule in the data frame
+      if (input$edit_id == state$selected_id) {
+        # Same ID - update existing row
+        idx <- which(state$rules$rule_id == state$selected_id)
+        state$rules[idx, ] <- updated_rule
+      } else {
+        # Different ID - remove old and add new
+        state$rules <- state$rules[state$rules$rule_id != state$selected_id, ]
+        state$rules <- dplyr::bind_rows(state$rules, updated_rule)
+        state$selected_id <- input$edit_id
+      }
+      
+      removeModal()
+      showNotification("Rule updated successfully!")
     })
     
     # Details and Actions

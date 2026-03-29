@@ -12,6 +12,9 @@ library(scales)
 library(tibble)
 library(future)
 
+# Set unlimited file upload size (in MB, -1 means unlimited)
+options(shiny.maxRequestSize = -1)
+
 # Source modules
 source("modules/data_preprocessing.R")
 source("modules/visualization_module.R")
@@ -46,7 +49,8 @@ ui <- dashboardPage(
       tabItem(tabName = "upload",
               fluidRow(
                 box(width = 12, title = "Dataset Upload", status = "primary", solidHeader = TRUE,
-                    fileInput("file", "Choose CSV or Excel File", accept = c(".csv", ".xlsx", ".xls")),
+                    fileInput("file", "Choose CSV or Excel File", accept = c(".csv", ".xlsx", ".xls", ".rds"), 
+             multiple = FALSE, buttonLabel = "Browse...", placeholder = "No file selected"),
                     div(style = "text-align: center; margin-top: 20px;",
                         actionButton("test_btn", "Test System", class = "btn-info", icon = icon("bug"), style = "margin-right: 10px;"),
                         actionButton("validate_btn", "Run Validation Analysis", class = "btn-success btn-lg", icon = icon("play")))
