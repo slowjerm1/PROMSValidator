@@ -30,7 +30,8 @@ adminRuleModuleServer <- function(id, credentials, shared_rules_data) {
     # Internal state
     state <- reactiveValues(
       rules = NULL,
-      selected_id = NULL
+      selected_id = NULL,
+      session_id = paste0("session_", sample(10000:99999, 1))
     )
     
     # Sync from global
@@ -42,6 +43,22 @@ adminRuleModuleServer <- function(id, credentials, shared_rules_data) {
         state$rules <- df
       }
     })
+    
+    # Helper function to log rule changes
+    log_change <- function(action, rule_id, old_value = NULL, new_value = NULL) {
+      tryCatch({
+        PROMsValidator::log_rule_change(
+          action = action,
+          rule_id = rule_id,
+          old_value = old_value,
+          new_value = new_value,
+          user = if(!is.null(credentials$user)) credentials$user else "admin",
+          session_id = state$session_id
+        )
+      }, error = function(e) {
+        warning("Audit logging failed: ", e$message)
+      })
+    }
     
     # Table
     output$rules_table <- renderDT({
@@ -76,7 +93,7 @@ adminRuleModuleServer <- function(id, credentials, shared_rules_data) {
     observeEvent(input$confirm_add, {
       req(input$new_id, input$new_name, input$new_logic)
       if (input$new_id %in% state$rules$rule_id) {
-        showNotification("ID exists!", type = "error")
+        showNotification("ID exists!")
         return()
       }
       
@@ -91,6 +108,9 @@ adminRuleModuleServer <- function(id, credentials, shared_rules_data) {
       cols <- unique(gsub("data\\$", "", regmatches(input$new_logic, gregexpr("data\\$[a-zA-Z0-9_]+", input$new_logic))[[1]]))
       if (length(cols) == 0) cols <- "unknown"
       new_row$data_elements <- list(lapply(cols, function(x) list(name = x)))
+      
+      # Log the rule creation
+      log_change("create", input$new_id, NULL, new_row)
       
       state$rules <- dplyr::bind_rows(state$rules, new_row)
       removeModal()
@@ -116,18 +136,35 @@ adminRuleModuleServer <- function(id, credentials, shared_rules_data) {
     
     observeEvent(input$toggle_btn, {
       idx <- which(state$rules$rule_id == state$selected_id)
-      state$rules$enabled[idx] <- !state$rules$enabled[idx]
+      old_enabled <- state$rules$enabled[idx]
+      new_enabled <- !old_enabled
+      
+      # Log the toggle action
+      log_change("toggle", state$selected_id, 
+                 list(enabled = old_enabled), 
+                 list(enabled = new_enabled))
+      
+      state$rules$enabled[idx] <- new_enabled
     })
     
     observeEvent(input$del_btn, {
+      idx <- which(state$rules$rule_id == state$selected_id)
+      old_rule <- state$rules[idx, ]
+      
+      # Log the deletion
+      log_change("delete", state$selected_id, old_rule, NULL)
+      
       state$rules <- state$rules[state$rules$rule_id != state$selected_id, ]
       state$selected_id <- NULL
-      showNotification("Rule deleted.", type = "warning")
+      showNotification("Rule deleted.")
     })
     
     observeEvent(input$apply_btn, {
+      # Log the bulk apply action
+      log_change("apply", "bulk_changes", NULL, list(rules_applied = nrow(state$rules)))
+      
       shared_rules_data(state$rules)
-      showNotification("Changes applied!", type = "success")
+      showNotification("Changes applied!")
     })
     
     observeEvent(input$reset_btn, {
