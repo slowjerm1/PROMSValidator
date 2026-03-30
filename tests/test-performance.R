@@ -10,16 +10,16 @@ library(dplyr)
 # -----------------------------------------------------------------------------
 # 1. Load data
 # -----------------------------------------------------------------------------
-dirty <- readRDS("dashboard/data/synthetic_data_dirty.rds")
-ground <- readRDS("dashboard/data/ground_truth.rds")
+dirty <- readRDS("../dashboard/data/synthetic_data_dirty.rds")
+ground <- readRDS("../dashboard/data/ground_truth.rds")
 
 # Ensure ground has a type column (should already exist)
 if (!"type" %in% names(ground)) {
   ground <- ground %>%
     mutate(type = case_when(
-      grepl("RAN", rule) ~ "out_of_range",
-      grepl("LOG", rule) ~ "logical",
-      grepl("TEM", rule) ~ "temporal",
+      grepl("out_of_range", type, ignore.case = TRUE) ~ "out_of_range",
+      grepl("logical", type, ignore.case = TRUE) ~ "logical",
+      grepl("temporal", type, ignore.case = TRUE) ~ "temporal",
       TRUE ~ "other"
     ))
 }
@@ -66,7 +66,7 @@ cat("F1-score: ", round(f1, 4),        "\n\n")
 # Enrich detailed violations with row numbers and ground truth type
 detailed_with_row <- res$detailed_violations %>%
   left_join(dirty_with_row %>% select(record_id, row_id), by = "record_id") %>%
-  left_join(ground %>% select(row, rule, type), by = c("row_id" = "row"))
+  left_join(ground %>% select(row, record_id, type), by = c("row_id" = "row"))
 
 # For each error type, compute TP, FP, FN
 error_types <- unique(ground$type)

@@ -1,8 +1,8 @@
 library(PROMsValidator)
 library(dplyr)
 
-dirty <- readRDS('dashboard/data/synthetic_data_dirty.rds')
-ground <- readRDS('dashboard/data/ground_truth.rds')
+dirty <- readRDS('../dashboard/data/synthetic_data_dirty.rds')
+ground <- readRDS('../dashboard/data/ground_truth.rds')
 
 # Check a few specific values
 cat('Sample of OKS values:\n')

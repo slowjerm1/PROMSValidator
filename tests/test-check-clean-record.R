@@ -1,8 +1,8 @@
 library(PROMsValidator)
 library(dplyr)
 
-dirty <- readRDS('dashboard/data/synthetic_data_dirty.rds')
-ground <- readRDS('dashboard/data/ground_truth.rds')
+dirty <- readRDS('../dashboard/data/synthetic_data_dirty.rds')
+ground <- readRDS('../dashboard/data/ground_truth.rds')
 
 # Find a record that should be clean (not in ground truth)
 clean_rows <- setdiff(1:nrow(dirty), ground$row)

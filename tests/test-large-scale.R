@@ -236,7 +236,8 @@ test_performance <- function(test_data, ground_truth) {
       stringsAsFactors = FALSE
     ))
     
-    cat("  Mean time:", round(mean(benchmark_result$time), 2), "ms\n")
+    cat("  Mean time:", round(mean(benchmark_result$time), 2), "ms")
+    cat("  SD time:", round(sd(benchmark_result$time), 2), "ms\n")
   }
   
   # Calculate throughput
@@ -244,9 +245,10 @@ test_performance <- function(test_data, ground_truth) {
   
   cat("\n--- Performance Results ---\n")
   for (i in 1:nrow(performance_results)) {
-    cat(sprintf("%5d records: %8.2f ms (%6.0f records/sec)\n",
+    cat(sprintf("%5d records: %8.2f ±%6.2f ms (%6.0f records/sec)\n",
                 performance_results$size[i],
                 performance_results$mean_time_ms[i],
+                performance_results$sd_time_ms[i],
                 performance_results$throughput_rps[i]))
   }
   
@@ -260,15 +262,18 @@ test_data <- result$data
 ground_truth <- result$ground_truth
 
 # Save large test data
-saveRDS(test_data, "dashboard/data/large_test_data_50000.rds")
-saveRDS(ground_truth, "dashboard/data/large_test_ground_truth_50000.rds")
-write.csv(test_data, "dashboard/data/large_test_data_50000.csv", row.names = FALSE)
+if (!dir.exists("../dashboard/data")) {
+  dir.create("../dashboard/data", recursive = TRUE)
+}
+saveRDS(test_data, "../dashboard/data/large_test_data_50000.rds")
+saveRDS(ground_truth, "../dashboard/data/large_test_ground_truth_50000.rds")
+write.csv(test_data, "../dashboard/data/large_test_data_50000.csv", row.names = FALSE)
 
 # Run performance testing
 performance_results <- test_performance(test_data, ground_truth)
 
 # Save performance results
-saveRDS(performance_results, "dashboard/data/large_scale_performance_results.rds")
+saveRDS(performance_results, "../dashboard/data/large_scale_performance_results.rds")
 
 cat("\nLarge-scale test data saved to dashboard/data/\n")
 cat("Performance testing complete!\n")

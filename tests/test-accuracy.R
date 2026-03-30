@@ -8,16 +8,16 @@ library(dplyr)
 # -----------------------------------------------------------------------------
 # 1. Load data
 # -----------------------------------------------------------------------------
-dirty <- readRDS("dashboard/data/synthetic_data_dirty.rds")
-ground <- readRDS("dashboard/data/ground_truth.rds")
+dirty <- readRDS("../dashboard/data/synthetic_data_dirty.rds")
+ground <- readRDS("../dashboard/data/ground_truth.rds")
 
 # Ensure ground has type column
 if (!"type" %in% names(ground)) {
   ground <- ground %>%
     mutate(type = case_when(
-      grepl("RAN", rule) ~ "out_of_range",
-      grepl("LOG", rule) ~ "logical",
-      grepl("TEM", rule) ~ "temporal",
+      grepl("out_of_range", type, ignore.case = TRUE) ~ "out_of_range",
+      grepl("logical", type, ignore.case = TRUE) ~ "logical",
+      grepl("temporal", type, ignore.case = TRUE) ~ "temporal",
       TRUE ~ "other"
     ))
 }
@@ -25,7 +25,20 @@ if (!"type" %in% names(ground)) {
 # -----------------------------------------------------------------------------
 # 2. Run validation
 # -----------------------------------------------------------------------------
+cat("Running validation on dirty data...\n")
 res <- validate_proms_data(dirty)
+
+# Debug: Print structure of results
+cat("Validation results structure:\n")
+cat("Names in res:", names(res), "\n")
+if ("detailed_violations" %in% names(res)) {
+  cat("Detailed violations columns:", names(res$detailed_violations), "\n")
+  cat("Sample of detailed violations:\n")
+  print(head(res$detailed_violations, 3))
+}
+cat("Ground truth columns:", names(ground), "\n")
+cat("Sample of ground truth:\n")
+print(head(ground, 3))
 
 # -----------------------------------------------------------------------------
 # 3. Get row numbers of detected records (using row_number() directly)

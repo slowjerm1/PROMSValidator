@@ -15,7 +15,7 @@ library(lubridate)
 set.seed(12345)
 
 cat("=== PROMsValidator Comprehensive Evaluation ===\n")
-cat("Dataset: 12,500 Synthea-generated records\n")
+cat("Dataset: 50,000 Large-scale test records\n")
 cat("Error injection: 5% out-of-range, 3% logical errors\n\n")
 
 # =============================================================================
@@ -400,8 +400,12 @@ generate_performance_plots <- function(performance_results) {
     theme(plot.title = element_text(hjust = 0.5, size = 14, face = "bold"))
   
   # Save plots
-  ggsave("dashboard/data/runtime_performance.png", plot = p1, width = 10, height = 6, dpi = 300)
-  ggsave("dashboard/data/throughput_performance.png", plot = p2, width = 10, height = 6, dpi = 300)
+  if (!dir.exists("../dashboard/data")) {
+    dir.create("../dashboard/data", recursive = TRUE)
+  }
+  
+  ggsave("../dashboard/data/runtime_performance.png", p1, width = 10, height = 6, dpi = 300)
+  ggsave("../dashboard/data/throughput_performance.png", p2, width = 10, height = 6, dpi = 300)
   
   cat("Performance plots saved to dashboard/data/\n")
   return(list(runtime = p1, throughput = p2))
@@ -415,18 +419,29 @@ generate_performance_plots <- function(performance_results) {
 main_evaluation <- function() {
   cat("Starting comprehensive PROMsValidator evaluation...\n\n")
   
-  # Generate synthetic dataset
-  synthetic_data <- generate_synthea_dataset(12500)
+  # Use existing large dataset instead of generating new data
+  cat("Loading existing large-scale test dataset (50,000 records)...\n")
   
-  # Inject errors
-  result <- inject_errors(synthetic_data, 0.05, 0.03)
-  test_data <- result$data
-  ground_truth <- result$ground_truth
-  
-  # Save test data
-  saveRDS(test_data, "dashboard/data/synthea_test_data.rds")
-  saveRDS(ground_truth, "dashboard/data/synthea_ground_truth.rds")
-  cat("Test data saved to dashboard/data/\n")
+  if (file.exists("../dashboard/data/large_test_data_50000.rds")) {
+    test_data <- readRDS("../dashboard/data/large_test_data_50000.rds")
+    ground_truth <- readRDS("../dashboard/data/large_test_ground_truth_50000.rds")
+    cat("Successfully loaded 50,000 records with ground truth\n")
+  } else {
+    # Fallback: generate 50,000 records if file doesn't exist
+    cat("Large dataset not found, generating 50,000 records...\n")
+    synthetic_data <- generate_synthea_dataset(50000)
+    result <- inject_errors(synthetic_data, 0.05, 0.03)
+    test_data <- result$data
+    ground_truth <- result$ground_truth
+    
+    # Save for future use
+    if (!dir.exists("../dashboard/data")) {
+      dir.create("../dashboard/data", recursive = TRUE)
+    }
+    saveRDS(test_data, "../dashboard/data/large_test_data_50000.rds")
+    saveRDS(ground_truth, "../dashboard/data/large_test_ground_truth_50000.rds")
+    cat("Generated and saved 50,000 records\n")
+  }
   
   # Evaluate detection accuracy
   accuracy_results <- evaluate_detection_accuracy(test_data, ground_truth)
@@ -442,14 +457,14 @@ main_evaluation <- function() {
     dataset_info = list(
       total_records = nrow(test_data),
       injected_errors = nrow(ground_truth),
-      out_of_range_errors = nrow(ground_truth[ground_truth$error_type == "out_of_range", ]),
-      logical_errors = nrow(ground_truth[ground_truth$error_type == "logical", ])
+      out_of_range_errors = nrow(ground_truth[ground_truth$type == "out_of_range", ]),
+      logical_errors = nrow(ground_truth[ground_truth$type == "logical", ])
     ),
     accuracy = accuracy_results,
     performance = performance_results
   )
   
-  saveRDS(report, "dashboard/data/comprehensive_evaluation_report.rds")
+  saveRDS(report, "../dashboard/data/comprehensive_evaluation_report.rds")
   
   cat("\n=== Evaluation Complete ===\n")
   cat("Report saved to dashboard/data/comprehensive_evaluation_report.rds\n")
@@ -460,3 +475,14 @@ main_evaluation <- function() {
 
 # Run evaluation
 report <- main_evaluation()
+
+# If you want to run tests with existing data instead of generating new data:
+# Uncomment the lines below:
+# if (file.exists("../dashboard/data/synthea_test_data.rds")) {
+#   test_data <- readRDS("../dashboard/data/synthea_test_data.rds")
+#   ground_truth <- readRDS("../dashboard/data/synthea_ground_truth.rds")
+#   # Run evaluation on existing data
+#   accuracy_results <- evaluate_detection_accuracy(test_data, ground_truth)
+#   performance_results <- evaluate_performance(test_data)
+#   cat("Using existing synthea test data...\n")
+# }

@@ -52,7 +52,7 @@ ui <- dashboardPage(
                     fileInput("file", "Choose CSV or Excel File", accept = c(".csv", ".xlsx", ".xls", ".rds"), 
              multiple = FALSE, buttonLabel = "Browse...", placeholder = "No file selected"),
                     div(style = "text-align: center; margin-top: 20px;",
-                        actionButton("test_btn", "Test System", class = "btn-info", icon = icon("bug"), style = "margin-right: 10px;"),
+                        actionButton("test_btn", "Test System", class = "btn-info", icon = icon("bug"), style = "margin-right: 10px;", title = "Test validation with example errors"),
                         actionButton("validate_btn", "Run Validation Analysis", class = "btn-success btn-lg", icon = icon("play")))
                 )
               ),
@@ -108,74 +108,14 @@ server <- function(input, output, session) {
     })
   })
   
-  # Test System Functionality
+  # Test System Functionality - Minimal with Examples
   observeEvent(input$test_btn, {
-    tryCatch({
-      showNotification("Running system diagnostics...", type = "message")
-      
-      # Test 1: Check package loading
-      cat("Testing package loading...\n")
-      if (!requireNamespace("PROMsValidator", quietly = TRUE)) {
-        stop("PROMsValidator package not found")
-      }
-      
-      # Test 2: Check rules loading
-      cat("Testing rules loading...\n")
-      rules <- rules_reactive()
-      if (is.null(rules) || nrow(rules) == 0) {
-        showNotification("No rules loaded - attempting to reload...", type = "warning")
-        rules_path <- system.file("rules", package = "PROMsValidator")
-        if (rules_path == "") rules_path <- "inst/rules"
-        rules <- load_rules(rules_path)
-        rules_reactive(rules)
-      }
-      
-      # Test 3: Check data availability
-      cat("Testing data availability...\n")
-      if (is.null(uploaded_data())) {
-        showNotification("No data uploaded - creating test data...", type = "warning")
-        
-        # Create simple test data
-        test_data <- data.frame(
-          patient_id = paste0("PAT", 1:10),
-          record_id = paste0("REC", 1:10),
-          mobility = sample(1:5, 10, replace = TRUE),
-          self_care = sample(1:5, 10, replace = TRUE),
-          usual_activities = sample(1:5, 10, replace = TRUE),
-          pain = sample(1:5, 10, replace = TRUE),
-          anxiety = sample(1:5, 10, replace = TRUE),
-          vas = sample(0:100, 10, replace = TRUE),
-          phq1 = sample(0:3, 10, replace = TRUE),
-          phq2 = sample(0:3, 10, replace = TRUE),
-          phq3 = sample(0:3, 10, replace = TRUE),
-          stringsAsFactors = FALSE
-        )
-        uploaded_data(test_data)
-      }
-      
-      # Test 4: Simple validation test
-      cat("Testing simple validation...\n")
-      test_results <- PROMsValidator::validate_proms_data(
-        data = uploaded_data(),
-        instruments = "EQ-5D-5L",
-        rule_repository = rules_reactive(),
-        return_type = "summary"
-      )
-      
-      showNotification(
-        paste0("System test passed! ", 
-               nrow(rules_reactive()), " rules loaded, ",
-               test_results$total_records, " records validated.")
-      )
-      
-      cat("System test completed successfully\n")
-      
-    }, error = function(e) {
-      showNotification(paste("System test failed:", e$message), duration = 10)
-      cat("System test error:", e$message, "\n")
-      print(e)
-      # Don't re-throw the error to prevent dashboard crash
-    })
+    cat("Test button clicked - Validation examples: Valid (Age 67, Pain 3) vs Invalid (Age 167, Pain 8)\n")
+    showNotification(
+      "✅ Valid: Age 67, Pain 3 | ❌ Invalid: Age 167, Pain 8",
+      type = "message",
+      duration = 3
+    )
   })
   
   # File Upload Logic
@@ -362,7 +302,16 @@ server <- function(input, output, session) {
   
   output$age_plot <- renderPlotly({ 
     tryCatch({
-      plot_ly(uploaded_data(), x = ~age, type = "histogram")
+      data <- uploaded_data()
+      if (is.null(data) || !"age" %in% names(data)) {
+        # Show empty plot if no age column
+        plot_ly() %>%
+          layout(title = "Age data not available", 
+                 xaxis = list(title = "Age"),
+                 yaxis = list(title = "Count"))
+      } else {
+        plot_ly(data, x = ~age, type = "histogram")
+      }
     }, error = function(e) {
       cat("Age plot error:", e$message, "\n")
       plotly_empty() %>% layout(title = "Error loading age distribution")
@@ -371,8 +320,15 @@ server <- function(input, output, session) {
   
   output$gender_plot <- renderPlotly({ 
     tryCatch({
-      d <- uploaded_data() %>% group_by(gender) %>% summarise(n=n())
-      plot_ly(d, labels = ~gender, values = ~n, type = "pie") 
+      data <- uploaded_data()
+      if (is.null(data) || !"gender" %in% names(data)) {
+        # Show empty plot if no gender column
+        plot_ly() %>%
+          layout(title = "Gender data not available")
+      } else {
+        d <- data %>% group_by(gender) %>% summarise(n=n())
+        plot_ly(d, labels = ~gender, values = ~n, type = "pie") 
+      }
     }, error = function(e) {
       cat("Gender plot error:", e$message, "\n")
       plotly_empty() %>% layout(title = "Error loading gender distribution")

@@ -1,8 +1,8 @@
 library(PROMsValidator)
 library(dplyr)
 
-dirty <- readRDS('dashboard/data/synthetic_data_dirty.rds')
-ground <- readRDS('dashboard/data/ground_truth.rds')
+dirty <- readRDS('../dashboard/data/synthetic_data_dirty.rds')
+ground <- readRDS('../dashboard/data/ground_truth.rds')
 res <- validate_proms_data(dirty)
 
 # Check how many violations per record
