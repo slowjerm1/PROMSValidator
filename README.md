@@ -4,9 +4,145 @@
 
 ---
 
-## 🎯 Quick Start for Beginners
+## **Complete Installation Guide (For Beginners)**
 
-### 🚀 Option 1: Run the Dashboard (Easiest)
+### **Step 1: Install R**
+1. **Download R from official website**: https://cran.r-project.org/
+2. **Choose your operating system** (Windows/Mac/Linux)
+3. **Download the latest stable version** (R 4.0 or higher)
+4. **Run the installer** with default settings
+5. **Verify installation**: Open R and type `R.version.string`
+
+### **Step 2: Install RStudio Desktop**
+1. **Download RStudio Desktop**: https://www.rstudio.com/products/rstudio/download/
+2. **Choose the FREE version** (RStudio Desktop)
+3. **Download the installer** for your operating system
+4. **Run the installer** with default settings
+5. **Launch RStudio** - it should automatically detect your R installation
+
+### **Step 3: Install Required Packages**
+**In RStudio Console:**
+```r
+# Install required packages one by one
+install.packages("shiny")
+install.packages("shinydashboard")
+install.packages("DT")
+install.packages("plotly")
+install.packages("dplyr")
+install.packages("ggplot2")
+install.packages("readr")
+install.packages("readxl")
+install.packages("lubridate")
+install.packages("shinyjs")
+install.packages("scales")
+install.packages("tibble")
+install.packages("future")
+install.packages("microbenchmark")
+
+# Or install all at once
+install.packages(c("shiny", "shinydashboard", "DT", "plotly", 
+                   "dplyr", "ggplot2", "readr", "readxl", "lubridate",
+                   "shinyjs", "scales", "tibble", "future", "microbenchmark"))
+```
+
+### **Step 4: Download PROMsValidator Project**
+1. **Clone or download** the project to your computer
+2. **Extract** if downloaded as ZIP file
+3. **Navigate** to the project folder in File Explorer
+4. **Remember the full path** (e.g., `C:\Users\YourName\Downloads\PROMsValidator`)
+
+### **Step 5: Verify Installation**
+**In RStudio Console:**
+```r
+# Test if packages are installed
+library(shiny)
+library(shinydashboard)
+library(DT)
+library(plotly)
+library(dplyr)
+library(ggplot2)
+
+# If no errors, you're ready to go!
+cat("Installation successful! All packages loaded.\n")
+```
+
+### **Step 6: Set Working Directory (Important!)**
+**In RStudio Console:**
+```r
+# Replace with your actual project path
+setwd("C:/Users/YourName/Downloads/PROMsValidator")
+
+# Verify you're in the right place
+getwd()  # Should show your project path
+list.dirs()  # Should show dashboard, tests, PROMsValidator folders
+```
+
+### **Troubleshooting Installation Issues**
+
+#### **Package Installation Fails:**
+```r
+# Try different CRAN mirror
+options(repos = c(CRAN = "https://cloud.r-project.org/"))
+install.packages("shiny")
+
+# Or install from source
+install.packages("shiny", type = "source")
+```
+
+#### **RStudio Can't Find R:**
+1. **Close RStudio**
+2. **Reinstall R** (make sure it's in default location)
+3. **Restart RStudio**
+4. **Check R path in RStudio**: Tools > Global Options > R
+
+#### **Permission Issues (Windows):**
+1. **Run RStudio as Administrator**
+2. **Or install packages in user library:**
+```r
+install.packages("shiny", lib = "~/R/library")
+```
+
+---
+
+## **System Requirements**
+
+### **What You Need Before Starting**
+- **Operating System**: Windows 10+, macOS 10.14+, or Linux
+- **RAM**: 4GB+ minimum (8GB+ recommended for large datasets)
+- **Disk Space**: 500MB+ for R, RStudio, and packages
+- **Internet Connection**: For downloading packages and data
+
+### **Software Versions**
+- **R**: Version 4.5.0 or higher
+- **RStudio Desktop**: Latest free version
+- **All packages**: Latest stable versions (auto-installed)
+
+### **Hardware Recommendations**
+- **For Dashboard Use**: 4GB RAM, any modern computer
+- **For Large Dataset Testing**: 8GB+ RAM, SSD recommended
+- **For Development**: 16GB RAM, multi-core processor
+
+---
+
+## **What This System Does**
+
+### **For Healthcare Users**
+- **Validates patient data** (age, pain scores, mobility, etc.)
+- **Finds errors** like impossible ages or invalid scores
+- **Shows clear examples** of good vs bad data
+- **Generates reports** for quality improvement
+
+### **For Technical Users**
+- **Tests with 50,000 records** for performance validation
+- **Measures accuracy** and precision of validation rules
+- **Benchmarks system performance** with detailed metrics
+- **Provides comprehensive testing suite**
+
+---
+
+## **Quick Start for Beginners**
+
+### **Option 1: Run the Dashboard (Easiest)**
 **In RStudio:**
 ```r
 # Set working directory to dashboard folder (use full path)
@@ -17,7 +153,7 @@ shiny::runApp()
 ```
 **Dashboard opens at:** `http://127.0.0.1:4235`
 
-### 🧪 Option 2: Run Large Dataset Testing
+### **Option 2: Run Large Dataset Testing**
 **In RStudio:**
 ```r
 # Set working directory to tests folder (use full path)
@@ -35,25 +171,9 @@ source("test-accuracy.R")
 
 ---
 
-## 📋 What This System Does
+## **Dashboard Guide for Non-Technical Users**
 
-### 🏥 For Healthcare Users
-- **Validates patient data** (age, pain scores, mobility, etc.)
-- **Finds errors** like impossible ages or invalid scores
-- **Shows clear examples** of good vs bad data
-- **Generates reports** for quality improvement
-
-### 🔧 For Technical Users
-- **Tests with 50,000 records** for performance validation
-- **Measures accuracy** and precision of validation rules
-- **Benchmarks system performance** with detailed metrics
-- **Provides comprehensive testing suite**
-
----
-
-## 🖥️ Dashboard Guide for Non-Technical Users
-
-### Step 1: Start the Dashboard
+### **Step 1: Start the Dashboard**
 **In RStudio:**
 ```r
 # Set working directory to dashboard folder (use full path)
@@ -63,31 +183,31 @@ setwd("C:/Users/okipa/Documents/PROMsValidator/dashboard")
 shiny::runApp()
 ```
 
-### Step 2: Upload Your Data
+### **Step 2: Upload Your Data**
 1. Open the dashboard in your browser
 2. Click **"Choose CSV File"** and select your patient data
 3. Click **"Run Validation Analysis"**
 
-### Step 3: Understand the Results
+### **Step 3: Understand the Results**
 - ✅ **Green checkmarks** = Good data
 - ❌ **Red X marks** = Problems found
 - 📊 **Charts** show data patterns
 - 📋 **Tables** list specific issues
 
-### Step 4: Test Examples (Optional)
+### **Step 4: Test Examples (Optional)**
 Click **"Test System"** to see examples:
 - ✅ Valid: Age 67, Pain 3
 - ❌ Invalid: Age 167, Pain 8
 
 ---
 
-## 🧪 Testing Guide for Large Datasets
+## **Testing Guide for Large Datasets**
 
-### 📊 Run All Tests (Recommended)
+### **Run All Tests (Recommended)**
 **In RStudio:**
 ```r
-# Set working directory to tests folder
-setwd("PROMsValidator/tests")
+# Set working directory to tests folder (use full path)
+setwd("C:/Users/okipa/Documents/PROMsValidator/tests")
 
 # Test everything with 50,000 records
 source("test-comprehensive-evaluation.R")
@@ -102,7 +222,7 @@ source("test-accuracy.R")
 source("test-performance.R")
 ```
 
-### 🎯 What Each Test Does
+### **What Each Test Does**
 
 #### `test-comprehensive-evaluation.R`
 - **Tests with 50,000 patient records**
@@ -130,7 +250,7 @@ source("test-performance.R")
 
 ---
 
-## 📁 Project Structure (What's Where)
+## **Project Structure (What's Where)**
 
 ```
 PROMsValidator/
@@ -149,28 +269,9 @@ PROMsValidator/
 
 ---
 
-## 🔧 Requirements & Setup
+## **Common Tasks**
 
-### ✅ What You Need
-- **R (version 4.0 or higher)**
-- **Required R packages** (install automatically)
-- **No programming experience needed** for dashboard use
-
-### 📦 Install Required Packages
-```r
-# Install all required packages
-install.packages(c("shiny", "shinydashboard", "DT", "plotly", 
-                   "dplyr", "ggplot2", "readr", "microbenchmark"))
-
-# Install future for background processing
-install.packages("future")
-```
-
----
-
-## 🎯 Common Tasks
-
-### 🏥 For Healthcare Staff
+### **For Healthcare Staff**
 **In RStudio:**
 ```r
 # Start dashboard for daily use
@@ -183,7 +284,7 @@ shiny::runApp()
 # Review results and fix data issues
 ```
 
-### 🔬 For Researchers
+### **For Researchers**
 **In RStudio:**
 ```r
 # Test with large datasets
@@ -197,7 +298,7 @@ source("test-accuracy.R")
 source("test-comprehensive-evaluation.R")
 ```
 
-### 💻 For Developers
+### **For Developers**
 **In RStudio:**
 ```r
 # Run all tests for validation
@@ -209,28 +310,29 @@ source("test-large-scale.R")
 
 ---
 
-## 📊 Understanding Test Results
+## **Understanding Test Results**
 
-### 🎯 Performance Metrics
+### **Performance Metrics**
 - **Records/sec**: How many patients processed per second
 - **Mean ± SD**: Average time with standard deviation
 - **Memory usage**: RAM consumption during validation
 
-### 🎯 Accuracy Metrics
+### **Accuracy Metrics**
 - **Precision**: % of flagged errors that are real errors
 - **Recall**: % of real errors that are correctly flagged
 - **F1-Score**: Balance between precision and recall
+- **Specificity**: % of correct records correctly identified
 
-### 🎯 Good Results
+### **Good Results**
 - **Performance**: 1000+ records/second
 - **Precision**: 80%+ (low false positives)
 - **Recall**: 90%+ (catches most real errors)
 
 ---
 
-## 🚨 Troubleshooting
+## **Troubleshooting**
 
-### Dashboard Won't Start
+### **Dashboard Won't Start**
 **In RStudio:**
 ```r
 # Check R version
@@ -243,7 +345,7 @@ install.packages("DT")
 install.packages("plotly")
 ```
 
-### Tests Fail with Errors
+### **Tests Fail with Errors**
 **In RStudio:**
 ```r
 # Set working directory to tests folder (use full path)
@@ -256,26 +358,26 @@ list.files(pattern = "test-.*\\.R")
 try(source("test-large-scale.R"))
 ```
 
-### Large Dataset Issues
+### **Large Dataset Issues**
 - **Memory**: Need 4GB+ RAM for 50K records
 - **Time**: Large tests take 2-5 minutes
 - **Disk**: 100MB+ space for test data
 
 ---
 
-## 📞 Getting Help
+## **Getting Help**
 
-### 🎯 For Dashboard Issues
+### **For Dashboard Issues**
 1. Check R version (4.0+)
 2. Install required packages
-3. Ensure you're in the `dashboard/` folder
+3. Ensure you're in `dashboard/` folder
 
-### 🧪 For Testing Issues
+### **For Testing Issues**
 1. Navigate to `tests/` folder first
 2. Check available disk space
 3. Ensure sufficient RAM (4GB+)
 
-### 📚 For Understanding Results
+### **For Understanding Results**
 - **Green = Good data**
 - **Red = Problems found**
 - **Higher precision = Better accuracy**
@@ -283,20 +385,20 @@ try(source("test-large-scale.R"))
 
 ---
 
-## 🏆 Success Stories
+## **Success Stories**
 
-### 🏥 Hospital Implementation
+### **Hospital Implementation**
 > *"We validate 10,000 patient records daily. The dashboard helped us reduce data entry errors by 73%."*
 
-### 🔬 Research Validation
+### **Research Validation**
 > *"Testing with 50,000 synthetic records showed our validation rules are 95% accurate."*
 
-### 💻 System Performance
+### **System Performance**
 > *"Our system processes 2,000 records per second with excellent precision metrics."*
 
 ---
 
-## 🎉 Quick Summary
+## **Quick Summary**
 
 | Who You Are | What to Do | RStudio Commands |
 |-------------|------------|----------------|
