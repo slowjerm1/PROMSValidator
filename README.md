@@ -9,19 +9,19 @@
 ### 🚀 Option 1: Run the Dashboard (Easiest)
 **In RStudio:**
 ```r
-# Set working directory to dashboard folder
-setwd("PROMsValidator/dashboard")
+# Set working directory to dashboard folder (use full path)
+setwd("C:/Users/okipa/Documents/PROMsValidator/dashboard")
 
 # Run the dashboard
-source("app.R")
+shiny::runApp()
 ```
 **Dashboard opens at:** `http://127.0.0.1:4235`
 
 ### 🧪 Option 2: Run Large Dataset Testing
 **In RStudio:**
 ```r
-# Set working directory to tests folder
-setwd("PROMsValidator/tests")
+# Set working directory to tests folder (use full path)
+setwd("C:/Users/okipa/Documents/PROMsValidator/tests")
 
 # Run comprehensive 50,000 record testing
 source("test-large-scale.R")
@@ -56,11 +56,11 @@ source("test-accuracy.R")
 ### Step 1: Start the Dashboard
 **In RStudio:**
 ```r
-# Set working directory to dashboard folder
-setwd("PROMsValidator/dashboard")
+# Set working directory to dashboard folder (use full path)
+setwd("C:/Users/okipa/Documents/PROMsValidator/dashboard")
 
 # Run the dashboard
-source("app.R")
+shiny::runApp()
 ```
 
 ### Step 2: Upload Your Data
@@ -174,8 +174,8 @@ install.packages("future")
 **In RStudio:**
 ```r
 # Start dashboard for daily use
-setwd("PROMsValidator/dashboard")
-source("app.R")
+setwd("C:/Users/okipa/Documents/PROMsValidator/dashboard")
+shiny::runApp()
 
 # Then in browser:
 # Upload patient CSV files
@@ -187,7 +187,7 @@ source("app.R")
 **In RStudio:**
 ```r
 # Test with large datasets
-setwd("PROMsValidator/tests")
+setwd("C:/Users/okipa/Documents/PROMsValidator/tests")
 source("test-large-scale.R")
 
 # Check validation accuracy
@@ -201,7 +201,7 @@ source("test-comprehensive-evaluation.R")
 **In RStudio:**
 ```r
 # Run all tests for validation
-setwd("PROMsValidator/tests")
+setwd("C:/Users/okipa/Documents/PROMsValidator/tests")
 source("test-performance.R")
 source("test-accuracy.R")
 source("test-large-scale.R")
@@ -246,8 +246,8 @@ install.packages("plotly")
 ### Tests Fail with Errors
 **In RStudio:**
 ```r
-# Set working directory to tests folder
-setwd("PROMsValidator/tests")
+# Set working directory to tests folder (use full path)
+setwd("C:/Users/okipa/Documents/PROMsValidator/tests")
 
 # Check if test files exist
 list.files(pattern = "test-.*\\.R")
@@ -300,9 +300,9 @@ try(source("test-large-scale.R"))
 
 | Who You Are | What to Do | RStudio Commands |
 |-------------|------------|----------------|
-| **Healthcare Staff** | Validate patient data | `setwd("PROMsValidator/dashboard"); source("app.R")` |
-| **Researchers** | Test accuracy | `setwd("PROMsValidator/tests"); source("test-accuracy.R")` |
-| **Developers** | Performance testing | `setwd("PROMsValidator/tests"); source("test-large-scale.R")` |
+| **Healthcare Staff** | Validate patient data | `setwd("C:/Users/okipa/Documents/PROMsValidator/dashboard"); shiny::runApp()` |
+| **Researchers** | Test accuracy | `setwd("C:/Users/okipa/Documents/PROMsValidator/tests"); source("test-accuracy.R")` |
+| **Developers** | Performance testing | `setwd("C:/Users/okipa/Documents/PROMsValidator/tests"); source("test-large-scale.R")` |
 | **Beginners** | Learn the system | Start with dashboard, then try tests |
 
 ---
