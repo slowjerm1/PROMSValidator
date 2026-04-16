@@ -90,7 +90,17 @@ list.dirs()  # Should show dashboard, tests, PROMsValidator folders
 
 ### **Troubleshooting Installation Issues**
 
-#### **Package Installation Fails:**
+#### **📝 "No library called PROMsValidator" Error:**
+```r
+# SOLUTION: Install PROMsValidator package first
+setwd("C:/Users/okipa/Documents/PROMsValidator")  # Go to project root
+install.packages(".", repos = NULL, type = "source")  # Install from current directory
+
+# Then restart RStudio and try again
+library(PROMsValidator)
+```
+
+#### **📝 Package Installation Fails:**
 ```r
 # Try different CRAN mirror
 options(repos = c(CRAN = "https://cloud.r-project.org/"))
@@ -100,13 +110,13 @@ install.packages("shiny")
 install.packages("shiny", type = "source")
 ```
 
-#### **RStudio Can't Find R:**
+#### **📝 RStudio Can't Find R:**
 1. **Close RStudio**
 2. **Reinstall R** (make sure it's in default location)
 3. **Restart RStudio**
 4. **Check R path in RStudio**: Tools > Global Options > R
 
-#### **Permission Issues (Windows):**
+#### **📝 Permission Issues (Windows):**
 1. **Run RStudio as Administrator**
 2. **Or install packages in user library:**
 ```r
@@ -411,12 +421,12 @@ try(source("test-large-scale.R"))
 
 ## **Quick Summary**
 
-| Who You Are | What to Do | RStudio Commands |
-|-------------|------------|----------------|
-| **Healthcare Staff** | Validate patient data | `setwd("C:/Users/okipa/Documents/PROMsValidator/dashboard"); shiny::runApp()` |
-| **Researchers** | Test accuracy | `setwd("C:/Users/okipa/Documents/PROMsValidator/tests"); source("test-accuracy.R")` |
-| **Developers** | Performance testing | `setwd("C:/Users/okipa/Documents/PROMsValidator/tests"); source("test-large-scale.R")` |
-| **Beginners** | Learn the system | Start with dashboard, then try tests |
+| Who You Are          | What to Do            | RStudio Commands                                                                       |
+| ----------------------| -----------------------| ----------------------------------------------------------------------------------------|
+| **Healthcare Staff** | Validate patient data | `setwd("C:/Users/okipa/Documents/PROMsValidator/dashboard"); shiny::runApp()`          |
+| **Researchers**      | Test accuracy         | `setwd("C:/Users/okipa/Documents/PROMsValidator/tests"); source("test-accuracy.R")`    |
+| **Developers**       | Performance testing   | `setwd("C:/Users/okipa/Documents/PROMsValidator/tests"); source("test-large-scale.R")` |
+| **Beginners**        | Learn the system      | Start with dashboard, then try tests                                                   |
 
 ---
 
