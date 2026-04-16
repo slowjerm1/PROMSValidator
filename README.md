@@ -23,7 +23,15 @@
 ### **Step 3: Install Required Packages**
 **In RStudio Console:**
 ```r
-# Install required packages one by one
+# First, install the PROMsValidator package from local source
+setwd("C:/Users/okipa/Documents/PROMsValidator")  # Go to project root
+install.packages(".", repos = NULL, type = "source")  # Install from current directory
+
+# Or use devtools if available
+# install.packages("devtools")
+# devtools::install_local(".")
+
+# Then install other required packages
 install.packages("shiny")
 install.packages("shinydashboard")
 install.packages("DT")
@@ -54,7 +62,10 @@ install.packages(c("shiny", "shinydashboard", "DT", "plotly",
 ### **Step 5: Verify Installation**
 **In RStudio Console:**
 ```r
-# Test if packages are installed
+# Test if PROMsValidator package is installed
+library(PROMsValidator)
+
+# Test if other packages are installed
 library(shiny)
 library(shinydashboard)
 library(DT)
